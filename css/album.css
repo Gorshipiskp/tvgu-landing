@@ -180,7 +180,7 @@ nav>*:after{content:'';position:absolute;inset:auto 0 -7px;height:3px;border-rad
   .polaroid.in-view{animation:slap .48s ease-out}
   .polaroid:hover{transform:rotate(1deg)}
   .photo img{animation:develop .44s ease-out}
-  .frame img:not(.matte),.questions details[open] p{animation:paper-in .24s ease-out}
+  .questions details[open] p{animation:paper-in .24s ease-out}
   .x:hover svg{transform:rotate(90deg)}
   #stories h3 button:after,summary:after{transition:background-size .18s,rotate .3s}
   details[open] summary:after,#stories h3 button[aria-expanded=true]:after{rotate:180deg}
@@ -203,7 +203,53 @@ nav>*:after{content:'';position:absolute;inset:auto 0 -7px;height:3px;border-rad
 .kinds.fields{margin:24px 0;flex-wrap:wrap;padding:0;overflow:visible}
 .kinds button{padding:9px 12px}
 .event{min-height:210px}
-.council-media{padding:12%;background:var(--lilac);border-radius:22px;color:var(--deep);text-align:center;font-weight:600}
-@media(prefers-reduced-motion:no-preference){.event:not([hidden]),.events .school-shots img{animation:paper-in .25s ease-out}}
+
+@media(prefers-reduced-motion:no-preference){.event:not([hidden]){animation:paper-in .25s ease-out}}
 
 .sov{transform:rotate(-2deg)}.sov button:first-child img{aspect-ratio:1.5}@media(min-width:801px){.events .school-shots{grid-area:1/1}.events>div:first-child{grid-area:1/2}}
+
+/* Navigation, filmstrip and paper cutouts */
+.life-links,.contact-heading{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.life-links{margin-top:14px}
+.contact-heading{justify-content:space-between;flex-wrap:nowrap;gap:12px}
+.to-top{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--yellow);color:var(--ink);overflow:hidden}
+.to-top svg{width:29px}
+.to-top:focus-visible{outline-color:var(--yellow)}
+header:after{content:'';position:absolute;inset:auto 0 -1px;height:3px;background:var(--purple);transform-origin:left;transform:scaleX(var(--read,0));pointer-events:none}
+.council>div{min-width:0}
+.events .school-shots{aspect-ratio:1.13;grid-template-rows:3fr 2fr}
+.events .school-shots button{min-height:0}
+.events .school-shots.single button:first-child{grid-row:1/-1}
+.events .school-shots img{height:100%;aspect-ratio:auto}
+.events .school-shots.single img{object-position:center 70%}
+.reel button{position:relative}
+.reel button:after{content:"";position:absolute;inset:0;background:#19182022}
+.reel button:is(:hover,[aria-pressed=true]):after{opacity:0}
+@media(max-width:600px){
+  .contact-heading h2{font-size:clamp(1.42rem,6.6vw,2.1rem)}
+  .to-top{width:43px;height:43px}
+  .to-top svg{width:24px}
+  .school-shots{gap:6px}
+  .event{min-height:0}
+  .kinds button{font-size:clamp(.8rem,3.55vw,.91rem);padding:9px 2.45vw}
+  .kinds.fields{gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes launch{35%{translate:0 -40px}36%{translate:0 40px}100%{translate:0 0}}
+  @keyframes change-photo{from{opacity:.55;translate:var(--shift,0px) 0}}
+  @keyframes unroll{from{scale:0 1}}
+  .to-top:is(:hover,:focus-visible) svg{animation:launch .58s cubic-bezier(.16,.75,.35,1)}
+  .intro>*,.art .students{animation:lift .48s ease-out backwards}
+  .intro p{animation-delay:.08s}
+  .intro .actions{animation-delay:.14s}
+  .school-shots.in-view{animation:lift .48s ease-out backwards}
+  .events .school-shots img,.frame img:not(.matte){animation:change-photo .28s ease-out}
+  .events .school-shots button:nth-child(2) img{animation-delay:.045s;animation-fill-mode:backwards}
+  .events .school-shots button:nth-child(3) img{animation-delay:.09s;animation-fill-mode:backwards}
+  .school-shots.in-view:before{animation:unroll .32s .22s ease-out backwards;transform-origin:left}
+  .reel button:after{transition:opacity .2s}
+  .fields button:active,.btn:active{scale:.97}
+  .fields button,.btn{transition:scale .16s,background-color .2s,color .2s,transform .2s,border-color .2s}
+  .card{transition:transform .23s,border-color .23s,box-shadow .23s}
+  .card:is(:hover,:focus-within){box-shadow:0 10px 24px #3213820d}
+}

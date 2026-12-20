@@ -276,10 +276,11 @@ function showProgress() {
 tasks.forEach((input,i) => { input.checked = done.includes(i); input.onchange = showProgress; });
 showProgress();
 
-// The reel stores each photo once, even in the single-file build.
+// Use the filmstrip as the shared photo index.
 const album = $('#album');
 const reel = $('.reel');
 const slides = $$('.reel button');
+slides.forEach((item,i)=>item.setAttribute('aria-label',(i+1)+' из '+slides.length+'. '+item.dataset.title));
 const frame = $('.frame');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentPhoto = 0;
@@ -292,6 +293,7 @@ $('.about-photo').prepend(printPhoto(2));
 $$('.snaps button, .sov button').forEach(button=>button.append(printPhoto(Number(button.dataset.album))));
 
 function slideTo(index) {
+  frame.style.setProperty('--shift',index<currentPhoto?'-14px':'14px');
   currentPhoto = (index + slides.length) % slides.length;
   const item = slides[currentPhoto];
   const info = item.dataset;
@@ -361,13 +363,18 @@ function setStory(index) {
 stories.forEach((button,index)=>button.onclick=()=>setStory(index));
 setStory(0);
 const nav = $$('#nav a');
+const bar=$('header');
 function track() {
-  const y = window.scrollY + $('header').offsetHeight + 70;
+  const y = window.scrollY + bar.offsetHeight + 70;
+  const length = Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  bar.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/length)));
   const active = nav.findLast(a => $(a.hash).offsetTop <= y);
   const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight-4;
   nav.forEach(a => a.classList.toggle('active',!atEnd && a === active && y < $('#contacts').offsetTop));
 }
 window.addEventListener('scroll',track,{passive:true});
+window.addEventListener('resize',track);
+if ('ResizeObserver' in window) new ResizeObserver(track).observe(document.body);
 track();
 
 // Subtle motion around the paper cutouts. Content stays visible without animation.
@@ -409,7 +416,7 @@ if ('IntersectionObserver' in window) {
       target.classList.add('in-view');
     }
   },{threshold:.08});
-  $$('.facts, .block h2, #steps li, .polaroid, .snaps, .questions details').forEach(el=>seen.observe(el));
+  $$('.facts, .block h2, #steps li, .polaroid, .snaps, .school-shots, .questions details').forEach(el=>seen.observe(el));
 }
 const artwork=$('.art');
 const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
@@ -428,6 +435,7 @@ artwork.addEventListener('pointerleave',()=>{
 const eventButtons=$$('.kinds button');
 function pickEvent(n){
   const pictures=[[12,13,14],[2],[10,8,9]][n];
+  $('.events .school-shots').classList.toggle('single',pictures.length===1);
   eventButtons.forEach((el,i)=>el.setAttribute('aria-pressed',i===n));
   $$('.event').forEach((el,i)=>el.hidden=i!==n);
   $$('.events .school-shots button').forEach((el,i)=>{
