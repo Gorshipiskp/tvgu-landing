@@ -147,3 +147,44 @@ test('локальные ресурсы, навигация, фото и диа�
   assert.ok(!/<img(?![^>]*alt=)/.test(html));
   assert.equal((html.match(/<h1\b/g) || []).length,1);
 });
+
+test('сокращения и адреса в поиске программ и справочнике', () => {
+  const facultyIds = q => Array.from(selectPrograms(blank(), q), i => facultyByProgram.get(programs[i].id).domain);
+  assert.deepEqual(facultyIds('ИМИТ'), Array(8).fill('math'));
+  assert.deepEqual(facultyIds('биофак'), Array(4).fill('bio'));
+  assert.deepEqual(facultyIds('юрфак'), Array(2).fill('law'));
+  assert.ok(facultyIds('Садовый 35').includes('physt'));
+  assert.equal(searchClubs('', 'психфак')[0].title, 'Научное общество психологов');
+});
+
+test('программы отделяют сведения о факультете от рекомендаций по интересам', () => {
+  const { campusPanel, interestPanel, studentLinks, clubDepartments, minimumTable } = vm.runInContext(
+    '({campusPanel, interestPanel, studentLinks, clubDepartments, minimumTable})', context
+  );
+  Object.assign(context, {
+    icon: () => '', external: '', mapLink: address => address, shortDate: event => event.day
+  });
+  for (const [title, domain] of Object.entries(clubDepartments)) {
+    assert.ok(communities.some(c => c.title === title && c.source.startsWith('https://' + domain + '.tversu.ru/')), title);
+  }
+  for (const item of programs) {
+    const faculty = facultyByProgram.get(item.id);
+    const club = clubFor(item);
+    const panel = campusPanel(faculty, club);
+    const interest = interestPanel(faculty, club);
+    assert.ok(panel.includes(faculty.name) && panel.includes(faculty.email) && panel.includes(faculty.url));
+    assert.ok(studentLinks[faculty.domain].every(([title,url]) => title && url.startsWith('https://')));
+    assert.ok(interest.includes(club.title) && interest.includes(club.source) && interest.includes(club.contact));
+    assert.equal(interest.includes('После пар на факультете'), clubDepartments[club.title] === faculty.domain);
+    assert.ok(!panel.includes('undefined') && !interest.includes('undefined'));
+    const table = minimumTable(item, item.groups);
+    for (const key of item.groups.flat()) assert.ok(table.includes(subjects[key]));
+    if (item.id === 187) {
+      assert.match(panel, /ИМИТ/);
+      assert.match(panel, /Студенческий актив/);
+      assert.doesNotMatch(panel, /Клуб мышления/);
+      assert.match(interest, /Клуб мышления/);
+      assert.match(interest, /DIXI/);
+    }
+  }
+});

@@ -47,11 +47,8 @@
 .career-question strong{display:block;color:var(--gray);font-size:.875rem;margin-bottom:4px}
 .mini-links{font-size:.95rem;margin-top:8px;line-height:1.5}
 .mini-links>*{text-align:left;overflow-wrap:anywhere}
-.faculty-detail{margin:20px 0;border-block:1px solid var(--rule);padding:18px 0}
 #campuses{width:min(94vw,760px)}
 #campus-list{margin:24px 0}
-#campus-list article{padding:20px 0;border-top:1px solid var(--rule)}
-#campus-list h3{font-size:1.15rem;line-height:1.24}
 #compare{width:min(96vw,1040px)}
 #comparison{margin-top:18px;overflow:auto;max-height:58dvh;isolation:isolate}
 #comparison table{margin:0;border-collapse:separate;border-spacing:0}
@@ -60,7 +57,6 @@
 #comparison th:first-child{min-width:128px;width:128px;position:sticky;left:0;background:#eeeafc;z-index:1}
 #comparison thead th:first-child{z-index:3}
 #comparison tbody tr:nth-child(even) td{background:#f4f2f7}
-#detail .dialog-actions{position:sticky;bottom:0;padding:13px 0;background:var(--paper);border-top:1px solid var(--rule);margin:0 0 -18px}
 #detail .x,#compare .x{z-index:4}
 .score-check{margin-top:16px;border-block:1px solid var(--rule)}
 .score-check summary{font-size:1.04rem;color:var(--deep);padding:16px 0}
@@ -70,10 +66,7 @@
 .score-check label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:4px}
 .score-check input{width:82px;padding:8px 6px;border:1px solid #aaa5b7;border-radius:8px;text-align:center}
 .score-check input:invalid{border-color:#ad2232}
-.score-output{white-space:pre-line;background:var(--lilac);padding:12px;border-radius:10px;margin-block:12px;line-height:1.5}
 #clear-scores{margin-bottom:16px;font-size:.95rem}
-.score-check+.faculty-detail{margin-top:0;border-top:none}
-#description .sources{margin-block:14px}
 
 /* Афиша */
 .agenda-head{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:8%;margin-bottom:46px}
@@ -93,9 +86,6 @@
 .guide-row,.meeting{border-top:1px solid #19182048}
 .guide-row summary,.meeting summary{font-family:var(--title);font-weight:800;justify-content:initial;font-size:clamp(1.08rem,1.55vw,1.48rem);hyphens:auto}
 .guide-row summary:after,.meeting summary:after{margin-left:auto}
-#detail .guide-row{border:0;border-bottom:1px solid var(--rule)}
-#detail .guide-row summary{font-size:1.04rem;padding:0 0 15px;letter-spacing:-.016em}
-#detail .guide-row small{font-size:.875rem}
 .meeting summary{display:grid;grid-template-columns:var(--date-width) 1fr 24px;gap:12px;padding:24px 0}
 .meeting time{color:var(--deep);font-size:clamp(1.14rem,1.8vw,1.65rem);letter-spacing:-.035em}
 .meeting small,.guide-row small{display:block;color:var(--gray);margin-top:4px;font:400 .96rem/1.45 Inter,Arial,sans-serif;letter-spacing:-.012em}
@@ -138,7 +128,6 @@
   .notice-info{grid-row:2;grid-column:2;padding:3px 0 0;border:none;font-size:.97rem}
   .agenda-tools .picker{width:40%}
   .directory{gap:5%}
-  #detail .dialog-actions{gap:10px}
 }
 @media(max-width:800px){
   .directory{grid-template-columns:1fr;gap:36px}
@@ -148,6 +137,8 @@
   .agenda-head{gap:4%}
   .agenda-tools{display:block}
   .agenda-tools .picker{width:100%;max-width:500px;margin-top:14px}
+  .agenda-tools .picker span{display:none}
+  .agenda-modes{scroll-margin-top:16px}
   .agenda-head .school-shots{aspect-ratio:1.34}
   #faq h2 br{display:none}
   .source-row{justify-content:start;text-align:left}
@@ -172,7 +163,6 @@
   .meeting-body{padding:0}
   #club-more{width:100%}
   #life .source-row strong{flex-basis:100%}
-  #detail .dialog-actions{position:static;margin-bottom:0;padding-bottom:0}
   #comparison{max-height:49dvh}
   #comparison table{display:block;width:max(100%,calc(var(--count) * min(142px, 38vw)))}
   #comparison thead,#comparison tbody{display:block}
@@ -195,6 +185,7 @@
 }
 @media(max-width:390px){
   .notice-row{grid-template-columns:32px 1fr;column-gap:9px}
+  .agenda-modes button,#club-groups button{font-size:.84rem;padding:9px 10px}
   .notice-title b{font-size:1rem}
   .city{font-size:.85rem}
   .tools .btn:has(#badge:not([hidden])) .icon{display:none}

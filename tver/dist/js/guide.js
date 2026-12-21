@@ -1,24 +1,20 @@
 'use strict';
 
-// Все строки шаблонов берутся из локальных справочников. Ввод участвует только в поиске.
-function resource(url, label) {
-  return `<a class="link" href="${url}" ${external}>${label}</a>`;
-}
-
 function campusDirectory() {
-  $('#campus-list').innerHTML = faculties.map(f => `
+  const query = $('#campus-search').value;
+  const found = faculties.filter(f => matchesText(normalize(facultyText(f)), query));
+  $('#campus-list').innerHTML = found.map(f => `
     <article>
       <h3>${f.name}</h3>
-      <div class="mini-links">${mapLink(f.address)} <a class="link" href="mailto:${f.email}">${f.email}</a></div>
-      <div class="mini-links">
-        ${f.ids.length ? `<button type="button" class="link" data-faculty="${f.domain}">Программы (${f.ids.length})</button>` : resource(f.tryUrl, f.tryName)}
-        ${resource(f.url, 'Сайт')}
-        ${facultyGroups[f.domain] ? resource('https://vk.ru/' + facultyGroups[f.domain], 'Группа ВК') : ''}
+      ${facultyContacts(f)}
+      ${studentResources(f)}
+      <div class="mini-links campus-actions">
+        ${f.ids.length ? `<button type="button" class="link" data-faculty="${f.domain}">Программы (${f.ids.length})${icon('arrow')}</button>` : resource(f.tryUrl, f.tryName)}
         ${upcoming('visit', f.domain).length ? `<button type="button" class="link" data-visits="${f.domain}">Дни открытых дверей</button>` : ''}
       </div>
-    </article>`).join('');
+    </article>`).join('') || '<p role="status">Ничего не нашлось. Попробуй часть названия или улицу.</p>';
 }
-campusDirectory();
+$('#campus-search').oninput = campusDirectory;
 
 function jumpTo(section) {
   const title = $(section + ' h2');
@@ -59,7 +55,7 @@ const agendaNotes = {
   story: 'Истории с прошедших событий. Новые даты ищи в анонсах ТвГУ.'
 };
 for (const faculty of faculties) {
-  if (meetings.some(m => m.kind === 'visit' && m.campus === faculty.domain)) {
+  if (upcoming('visit',faculty.domain).length) {
     visitSelect.add(new Option(faculty.name, faculty.domain));
   }
 }
@@ -102,8 +98,9 @@ function showAgenda(next, campus = '') {
   visitSelect.value = campus;
   $$('.agenda-modes button').forEach(button => button.setAttribute('aria-pressed', button.dataset.kind === kind));
   agendaItems = dates ? upcoming(kind,campus) : activities.filter(item => item.kind === kind);
-  $('#agenda-info').textContent = campus && campus !== 'law'
+  const note = kind === 'visit' && !agendaItems.some(item => item.campus === 'law')
     ? 'Время московское. Перед поездкой проверь анонс факультета.' : agendaNotes[kind];
+  $('#agenda-info').textContent = 'Найдено: ' + agendaItems.length + '. ' + note;
   agendaList.replaceChildren();
   shown = dates ? 4 : 6;
   appendAgenda();
@@ -112,6 +109,11 @@ function showAgenda(next, campus = '') {
   }
 }
 $('#show-visits').onclick = () => showAgenda('visit');
+$('#detail').addEventListener('click', event => {
+  if (event.target.closest('a[href="#life"]')) {
+    clearClubFilters();
+  }
+});
 visitSelect.onchange = () => showAgenda('visit', visitSelect.value);
 $$('.agenda-modes button').forEach(button => button.onclick = () => showAgenda(button.dataset.kind));
 agendaMore.onclick = () => {
@@ -133,11 +135,12 @@ agendaList.onclick = event => {
 };
 function showNotice() {
   const first = upcoming('visit')[0];
+  const host = first && faculties.find(f => f.domain === first.campus);
   $('#next-when').textContent = first
     ? shortDate(first) + ' ' + first.day.slice(0,4) + ' · ' + first.time + ' мск'
     : 'Встречи на факультетах и онлайн';
   $('#next-event').textContent = first
-    ? first.title + (first.venue === 'Онлайн' ? ' онлайн' : '') + (first.campus === 'law' ? ' · предварительно' : '')
+    ? (host?.name || first.title) + (first.venue === 'Онлайн' ? ' · онлайн' : '') + (first.campus === 'law' ? ' · предварительно' : '')
     : 'Свежие даты публикуют факультеты ТвГУ.';
 }
 showNotice();
@@ -174,25 +177,19 @@ function showScene() {
   $('#photo-name').textContent = label;
   $('#photo-story').innerHTML = story + ' ' + resource(url, 'Подробнее');
 }
-function clubRow(item, inProgram = false) {
-  const {contact, source, title, about, group} = item;
-  let action = 'Как связаться';
-  if (contact.startsWith('mailto:')) action = contact.slice(7);
-  if (contact.startsWith('tel:')) action = 'Позвонить';
-  if (contact.includes('vk.ru/')) action = 'Группа ВКонтакте';
-  if (contact.includes('t.me/')) action = 'Telegram';
-  const label = inProgram ? 'После пар · ' + communityGroups[group] : topic ? '' : communityGroups[group];
+function clubRow(item) {
+  const {title, about, group} = item;
+  const department = faculties.find(f => f.domain === clubDepartments[title]);
+  const label = [topic ? '' : communityGroups[group], department?.name].filter(Boolean).join(' · ');
   return `<details class="guide-row">
     <summary><span>${title}${label ? `<small>${label}</small>` : ''}</span></summary>
     <p>${about}</p>
-    <div class="mini-links">${contact ? resource(contact, action) : ''}${resource(source, 'На сайте ТвГУ')}
-      ${inProgram ? '<a href="#life" class="link" data-close>Чем ещё заняться</a>' : ''}
-    </div>
+    ${clubLinks(item)}
   </details>`;
 }
 function appendClubs() {
   const start = clubList.childElementCount;
-  clubList.insertAdjacentHTML('beforeend', clubResults.slice(start,start+6).map(item => clubRow(item)).join(''));
+  clubList.insertAdjacentHTML('beforeend', clubResults.slice(start,start+6).map(clubRow).join(''));
   clubMore.hidden = clubResults.length <= start + 6;
   if (!clubMore.hidden) clubMore.textContent = 'Показать ещё ' + Math.min(6,clubResults.length-start-6);
 }
@@ -215,11 +212,14 @@ $('#club-groups').onclick = event => {
   filterClubs();
 };
 clubInput.oninput = filterClubs;
-resetClubs.onclick = () => {
+function clearClubFilters() {
   topic = '';
   clubInput.value = '';
   showScene();
   filterClubs();
+}
+resetClubs.onclick = () => {
+  clearClubFilters();
   clubInput.focus({preventScroll:true});
 };
 clubMore.onclick = () => {

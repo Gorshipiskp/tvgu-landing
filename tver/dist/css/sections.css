@@ -23,13 +23,14 @@ h2 span{color:var(--purple)}
 .meta{justify-content:space-between;font-size:.92rem;line-height:1.4;gap:10px;min-height:64px;color:var(--gray);padding-block:12px}
 .meta button{flex:none}
 #cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{background:white;padding:26px 26px 22px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:23px;position:relative;transition:border-color .2s,transform .2s;--tint:#eae4ff}
+.card,.program-bar{--tint:#eae4ff}
+.card{background:white;padding:26px 26px 22px;display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:23px;position:relative;transition:border-color .2s,transform .2s}
 .tint-1{--tint:#d9f3d9}
 .tint-2{--tint:#ffeb93}
 .tint-3{--tint:#ddecff}
 .tint-4{--tint:#ffe1ed}
 .tint-5{--tint:#ffdfc5}
-.card:hover,.card:focus-within{border-color:#967cfb;transform:translateY(-3px)}
+.card:hover,.card:focus-within{border-color:#967cfb}
 .card-meta{color:var(--gray);font-size:.875rem;gap:12px;padding-right:25px}
 .card-meta svg{width:42px;height:42px;stroke-width:1.75;color:var(--ink);background:var(--tint);padding:9px;border-radius:13px;transform:rotate(-5deg)}
 .card h3{margin:24px 0 9px;font-size:clamp(1.25rem,1.62vw,1.55rem);hyphens:auto}
@@ -37,7 +38,9 @@ h2 span{color:var(--purple)}
 .card h3 button:after{content:"";position:absolute;inset:0;border-radius:23px}
 .card h3 button:hover{color:var(--deep)}
 .card p{color:var(--gray);margin-bottom:26px;line-height:1.43}
-.card-end{font-size:.875rem;font-weight:600;line-height:1.45;margin-top:auto;padding-top:16px;border-top:1px solid #e6e5ec}
+.card-end{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.875rem;font-weight:600;line-height:1.45;margin-top:auto;padding-top:16px;border-top:1px solid #e6e5ec}
+.card-end .icon{color:var(--deep);transition:transform .2s}
+.card:is(:hover,:focus-within) .card-end .icon{transform:translateX(3px)}
 .card-exams{font-size:.875rem;color:var(--gray);margin-top:5px;line-height:1.5}
 .card .favorite,.x{position:absolute;width:44px;height:44px;display:grid;place-items:center;top:24px;right:17px;border-radius:50%;z-index:1}
 .favorite .icon,.x .icon{width:23px;height:23px;stroke-width:1.85}
@@ -46,6 +49,9 @@ h2 span{color:var(--purple)}
 #empty{text-align:center;background:var(--lilac);border-radius:20px;padding:52px 25px}
 #empty p{margin:12px auto 26px;color:var(--gray)}
 .more,.note{text-align:center}
+.program-more{display:flex;justify-content:center;flex-wrap:wrap;column-gap:12px}
+#apply:disabled{background:#e7e5ed;color:#615b6c;cursor:default}
+
 .more .btn{margin-top:32px;min-width:215px}
 .note{font-size:.935rem;color:var(--gray);max-width:720px;margin:23px auto 0}
 .two{display:grid;grid-template-columns:.82fr 1.18fr;gap:8%}
@@ -119,15 +125,6 @@ legend{font-size:1.08rem;font-weight:600;padding:0;margin-bottom:13px}
 .choices input:checked+span{box-shadow:inset 0 0 0 1px var(--purple)}
 .choices input:disabled+span{box-shadow:none}
 .choices input:checked:not(:disabled)+span:before{content:'✓';position:absolute;right:-2px;top:-5px;padding:1px 4px;color:white;background:var(--purple);border-radius:50%;font-size:.78rem}
-@media(min-width:651px){
-  #detail .inside{padding:32px 36px}
-  #detail .x{margin:-16px -19px 0 0}
-  #detail .sources{margin:18px 0}
-  #detail .dialog-actions .btn{min-height:49px;padding-block:12px}
-  #detail .offer{margin:14px 0;padding-block:10px}
-  #detail table{margin-top:19px}
-  #detail td{padding-block:7px}
-}
 @media(prefers-reduced-motion:no-preference){
   @keyframes flight{from{transform:translate(-9%,9%) rotate(-12deg);opacity:0}to{transform:rotate(-6deg);opacity:1}}
   @keyframes paper-in{from{transform:translateY(12px);opacity:.2}to{transform:translateY(0);opacity:1}}
@@ -190,6 +187,7 @@ th:last-child,td:last-child{padding-right:0}
   .lead{font-size:1rem;margin-top:15px}
   .fields{flex-wrap:nowrap;overflow-x:auto;margin-inline:-6.18%;padding:2px 6.18% 9px;scrollbar-width:thin;scrollbar-color:#cec6ed transparent}
   .fields button{flex:none}
+  #fields button:focus-visible{outline-offset:-3px}
   .tools .btn{padding:11px 6px;font-size:.875rem;border-radius:13px;gap:6px}
   .search{padding-inline:13px;gap:8px;border-radius:13px}
   .meta{min-height:50px;font-size:.875rem}
@@ -199,6 +197,7 @@ th:last-child,td:last-child{padding-right:0}
   .card p{margin-bottom:21px}
   .card .favorite{top:16px;right:13px}
   .more .btn{margin-top:22px;width:100%}
+  .program-more button:not([hidden])+button{margin-top:10px}
   #steps label{gap:12px}
   #steps svg{width:26px;height:26px;border-radius:8px}
   #steps p{margin-left:38px}
@@ -220,7 +219,7 @@ th:last-child,td:last-child{padding-right:0}
   table{font-size:.875rem}
   th,td{padding:9px 4px;overflow-wrap:anywhere}
   th{font-size:.83rem}
-  #detail th:not(:first-child){width:25%}
+  #detail thead th:not(:first-child){width:25%}
   .sources a{font-size:.92rem}
   .offer{gap:9px 14px;padding:12px 10px;justify-content:space-evenly}
   .offer dd{font-size:.925rem}

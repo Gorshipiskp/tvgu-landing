@@ -11,16 +11,22 @@
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/album.css">
   <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="css/program.css">
   <script defer src="js/programs.js"></script>
   <script defer src="js/faculties.js"></script>
   <script defer src="js/communities.js"></script>
   <script defer src="js/events.js"></script>
   <script defer src="js/selection.js"></script>
+  <script defer src="js/program-view.js"></script>
   <script defer src="js/app.js"></script>
   <script defer src="js/guide.js"></script>
 </head>
 <body id="top">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="campus" viewBox="0 0 24 24"><path d="M2 9 12 3l10 6H2Zm3 3v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M16 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 4 5v1"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="camera" viewBox="0 0 24 24"><path d="M3.8 6.5h3l1.9-3h6.6l1.9 3h3c1.2 0 2.3 1 2.3 2.3v9.4c0 1.2-1.1 2.3-2.3 2.3H3.8c-1.2 0-2.3-1.1-2.3-2.3V8.8c0-1.3 1.1-2.3 2.3-2.3Z"/><circle cx="12" cy="13" r="4.3"/><path d="M19.2 9.5h.2"/></symbol>
   <symbol id="prev" viewBox="0 0 24 24"><path d="M15.5 4 7.5 12l8 8"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
@@ -58,7 +64,7 @@
         <path d="M5 19C69 3 207-3 295 7c15 2 19 5 16 7-3 2-17 1-29 1C163 9 74 16 15 28 2 30-4 23 5 19Z"/>
         <path d="M96 22c52-6 129-9 186-6 22 1 21 5 6 5-49 0-127 2-188 6-10 1-12-4-4-5Z"/>
       </svg></span></h1>
-      <p>Куда поступить со своими ЕГЭ? Сравни программы, загляни на занятие и познакомься со студентами Тверского госуниверситета.</p>
+      <p>Куда поступить со своими ЕГЭ? Сравни программы после школы, загляни на занятие и познакомься со студентами ТвГУ.</p>
       <div class="actions">
         <a class="btn primary" href="#programs"><svg aria-hidden="true" class="icon"><use href="#compass"/></svg>Подобрать по ЕГЭ</a>
         <a class="btn secondary" href="#events">Куда сходить</a>
@@ -89,9 +95,9 @@
   </aside>
   <section class="wrap block" id="programs" aria-labelledby="finder-title">
     <h2 id="finder-title">Что будешь <span>изучать?</span><svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h2>
-    <p class="lead">Бакалавриат и специалитет после школы. Места, цены и минимальные баллы указаны за <a class="link" href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">2026 год</a>. Для нового набора они могут измениться.</p>
+    <p class="lead">Выбери предметы ЕГЭ и открой программу, чтобы проверить свои баллы. Места, цены и минимумы указаны за <a class="link" href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">2026 год</a>. Для нового набора они могут измениться.</p>
     <div class="finder-links">
-      <button class="link" data-open="campuses">Факультеты и адреса</button>
+      <button class="link" data-open="campuses">Факультеты, институты и адреса</button>
       <button class="link" id="compare-button" data-open="compare" hidden>Сравнить избранное</button>
     </div>
     <p id="storage-warning" role="status" hidden>Браузер запрещает сохранять избранное. Оно доступно до перезагрузки страницы.</p>
@@ -104,15 +110,16 @@
     <div class="meta"><span role="status" id="found"></span><button class="link reset" hidden>Сбросить всё</button></div>
     <div id="cards"></div>
     <div id="empty" hidden><h3></h3><p></p><button class="btn secondary reset">Все программы</button></div>
-    <div class="more"><button class="btn secondary" id="more">Показать ещё</button></div>
-    <p class="note">Открой программу, чтобы проверить свои баллы. Для сравнения нажми на сердечко у двух программ.</p>
+    <div class="more program-more"><button class="btn secondary" id="more">Показать ещё</button>
+      <button class="btn primary" data-open="compare" hidden>Сравнить программы</button></div>
+    <p class="note">Отметь сердечком две или больше программ, чтобы сравнить стоимость, места и экзамены.</p>
     <noscript>Чтобы подобрать программу на этой странице, включи JavaScript. <a class="link" href="https://tversu.ru/programs" target="_blank" rel="noopener">Каталог ТвГУ</a></noscript>
   </section>
   <section id="admission" class="purple">
     <div class="wrap block two">
       <div>
         <h2>План <br><span>поступления</span></h2>
-        <p>Отмечай, что уже сделал. Когда вернёшься с этого устройства, увидишь свой прогресс.</p>
+        <p>Отмечай пройденные этапы. Прогресс сохранится в этом браузере.</p>
         <div class="progress-label" aria-live="polite"></div>
         <progress value="0" max="5" aria-label="Прогресс поступления"></progress>
         <a class="light-link" href="https://priem.tversu.ru/" target="_blank" rel="noopener">Правила и сроки приёма</a>
@@ -154,8 +161,8 @@
       <button data-kind="story" aria-pressed="false">Традиции</button>
     </div>
     <div class="agenda-tools">
-      <p class="hint" id="agenda-info"></p>
-      <label class="picker">Факультет
+      <p class="hint" id="agenda-info" role="status"></p>
+      <label class="picker"><span>Факультет</span>
         <select id="visit-filter" aria-label="Выбрать факультет для встречи"><option value="">Все факультеты</option></select>
       </label>
     </div>
@@ -223,7 +230,7 @@
       <p class="lead">О жилье, деньгах и поступлении в особых случаях.</p>
       <a class="link faq-phone" href="tel:+74822321514">Позвонить в приёмную</a></div>
       <div class="questions">
-        <details><summary>Как найти свой корпус в Твери?</summary><p>До встречи проверь адрес в анонсе. Факультет и место занятия могут быть в разных зданиях. Например, на Садовом есть несколько корпусов. <button data-open="campuses" class="link">Адреса факультетов на карте</button></p></details>
+        <details><summary>Как найти свой корпус в Твери?</summary><p>Сверь номер корпуса и аудиторию с анонсом. Например, в Садовом переулке у университета несколько зданий. <button data-open="campuses" class="link">Адреса факультетов на карте</button></p></details>
         <details><summary>Когда подавать документы?</summary><p>Даты зависят от года набора, уровня образования, экзаменов и условий оплаты. В разделе <a href="https://priem.tversu.ru/" target="_blank" rel="noopener">приёмной комиссии</a> выбери нужный год, затем «Бакалавриат/Специалитет» и «Сроки проведения приёма».</p></details>
         <details><summary>Чем минимальный балл отличается от проходного?</summary><p>Минимум нужно набрать по каждому экзамену, чтобы участвовать в конкурсе. Проходной — сумма баллов последнего зачисленного на конкретные места по конкурсу. Она меняется каждый год. <a href="https://priem.tversu.ru/pages/3771" target="_blank" rel="noopener">Посмотреть проходные баллы 2025 года</a></p></details>
         <details><summary>Как получить место в общежитии?</summary><p>Если ты из другого города и поступаешь на очную форму, подай отдельное заявление в деканат. Места зависят от наличия и очерёдности. Для заочников предусмотрено проживание на время сессии. Дождись списка рекомендованных к заселению и подготовь документы по <a href="https://campus.departments.tversu.ru/news/41705" target="_blank" rel="noopener">инструкции студгородка</a>. Вопросы можно отправить на <a href="mailto:campus@tversu.ru">campus@tversu.ru</a>.</p></details>
@@ -286,7 +293,8 @@
     <h2 id="filter-title">ЕГЭ и фильтры</h2>
     <fieldset><legend>Какие предметы сдаёшь?</legend>
       <div class="choices"></div>
-      <p class="hint" id="advice"></p>
+      <p class="hint" id="advice" role="status"></p>
+      <button type="button" id="expand-search" class="link" hidden>Искать по всему каталогу</button>
     </fieldset>
     <div class="selects">
       <label>Форма обучения<select name="form"><option value="">Любая</option><option value="0">Очная</option><option value="1">Очно-заочная</option><option value="2">Заочная</option></select></label>
@@ -302,9 +310,10 @@
 <dialog id="campuses" aria-labelledby="campus-title">
   <div class="inside">
     <button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
-    <h2 id="campus-title">Где учиться в Твери</h2>
-    <p>Здесь указаны адреса факультетов. Перед поездкой сверь корпус и аудиторию с организатором встречи.</p>
+    <h2 id="campus-title">Факультеты и институты</h2>
+    <p>Здесь можно найти корпус, написать в деканат и посмотреть программы. Место встречи уточни в анонсе.</p>
     <p class="hint">В 2026 году матфак и ПМиК вошли в <a class="link" href="https://tversu.ru/news/42829" target="_blank" rel="noopener">Институт математики и информационных технологий</a>.</p>
+    <label class="search campus-search"><svg aria-hidden="true" class="icon"><use href="#search"/></svg><input id="campus-search" type="search" aria-label="Найти факультет или институт" placeholder="ИМИТ, биофак, улица…"></label>
     <div id="campus-list"></div>
     <a class="link" href="https://tversu.ru/pages/2182" target="_blank" rel="noopener">Справочник факультетов ТвГУ</a>
   </div>
@@ -313,13 +322,13 @@
   <div class="inside">
     <button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
     <h2 id="compare-title">Сравнение программ</h2>
-    <p class="hint">Все программы из избранного. Места и цены за 2026 год, до подачи заявления проверь условия нового набора.</p>
+    <p class="hint">Места и цены за 2026 год. Нажми на название программы, чтобы открыть её на сайте ТвГУ.</p>
     <div id="comparison" tabindex="0" role="region" aria-label="Таблица сравнения избранных программ"></div>
     <div class="sources"><a class="link" href="https://priem.tversu.ru/pages/3771" target="_blank" rel="noopener">Проходные баллы 2025 года</a> <a class="link" href="https://priem.tversu.ru/" target="_blank" rel="noopener">Условия приёма</a></div>
   </div>
 </dialog>
 <dialog id="detail" aria-labelledby="program-title">
-  <div class="inside"><button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button><div id="description"></div></div>
+  <div id="description"></div>
 </dialog>
 <dialog id="album" aria-labelledby="album-title">
   <div class="viewer">

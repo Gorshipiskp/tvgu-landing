@@ -10,9 +10,13 @@ function matchesText(text, query) {
   return normalize(query).split(' ').every(term => text.includes(term));
 }
 
+function facultyText(faculty) {
+  return [faculty.name, facultyAliases[faculty.domain], faculty.address].join(' ');
+}
+
 const searchIndex = programs.map(item => normalize([
   item.title, item.profile, item.tags, item.code, item.degree,
-  fields[item.area], facultyByProgram.get(item.id).name, item.groups.flat().map(id => subjects[id]).join(' ')
+  fields[item.area], facultyText(facultyByProgram.get(item.id)), item.groups.flat().map(id => subjects[id]).join(' ')
 ].join(' ')));
 
 function matchesExams(groups, selectedSubjects) {
@@ -43,8 +47,12 @@ function upcoming(kind, campus = '', now = new Date()) {
 }
 
 function searchClubs(group, query) {
-  return communities.filter(item => (!group || item.group === group)
-    && matchesText(normalize([item.title, item.about, item.keywords, communityGroups[item.group]].join(' ')), query));
+  return communities.filter(item => {
+    if (group && item.group !== group) return false;
+    const owner = faculties.find(f => f.domain === clubDepartments[item.title]);
+    const fields = [item.title, item.about, item.keywords, communityGroups[item.group], owner && facultyText(owner)];
+    return matchesText(normalize(fields.join(' ')), query);
+  });
 }
 
 function subjectMinimum(item, key, paid) {

@@ -42,10 +42,15 @@ $('header').addEventListener('focusout', event => {
 });
 $$('[data-open]').forEach(button => button.onclick = () => {
   if (button.dataset.open === 'filters') initFilters(current);
+  if (button.dataset.open === 'campuses') {
+    $('#campus-search').value = '';
+    campusDirectory();
+  }
   if (button.dataset.open === 'compare') renderComparison();
   const el = $('#'+button.dataset.open);
   if ($('#nav').classList.contains('open')) menu.focus();
   el.showModal();
+  if (el.id === 'compare') $('#comparison').scrollTo(0,0);
   el.scrollTop = 0;
 });
 $$('dialog').forEach(el => {
@@ -69,9 +74,6 @@ const fieldButtons = $('#fields');
 const years = value => (value < 5 ? '4 года' : '5 лет') + (value % 1 ? ' 6 месяцев' : '');
 function results(filters) {
   return selectPrograms(filters, query.value, category, onlySaved ? favorites : null);
-}
-function schoolFor(item) {
-  return facultyByProgram.get(item.id);
 }
 function money(item) {
   return item.price ? item.price.toLocaleString('ru-RU') + ' ₽' : item.paid ? 'Уточни в комиссии' : '—';
@@ -101,7 +103,7 @@ function heart(index, wide = false) {
   const item = programs[index];
   const saved = favorites.has(item.id);
   const action = saved ? 'Убрать из избранного' : 'В избранное';
-  return '<button class="favorite '+(wide?'btn secondary':'')+'" data-save="'+index+'" aria-pressed="'+saved+'" aria-label="'+action+' — '+item.profile+'">'+icon('heart')+(wide?action:'')+'</button>';
+  return '<button class="favorite '+(wide?'btn secondary':'')+'" data-save="'+index+'" aria-pressed="'+saved+'" aria-label="'+action+' — '+item.profile+'">'+icon('heart')+(wide?'<span>'+(saved?'В избранном':action)+'</span>':'')+'</button>';
 }
 const drawings = [
   '<path d="M7 6 1 12l6 6M17 6l6 6-6 6M14 3 10 21"/>',
@@ -111,26 +113,35 @@ const drawings = [
   '<path d="M4 3h12l5 5v10a3 3 0 1 1-6 0V3M4 3v15q0 3 3 3h11M8 8h3m-3 5h3m-3 4h3"/>',
   '<path d="M2 5q6-3 10 1 4-4 10-1v15q-6-3-10 1-4-4-10-1zM12 6v15"/>'
 ];
+function programMeta(item) {
+  return `<div class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${drawings[item.area]}</svg>${item.code} · ${item.degree}</div>`;
+}
 function card(index) {
   const item = programs[index];
   return `<article class="card tint-${item.area}">
-    <div class="card-meta"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${drawings[item.area]}</svg>${item.code} · ${item.degree}</div>
+    ${programMeta(item)}
     ${heart(index)}
-    <h3><button data-show="${index}">${item.title}</button></h3>
+    <h3><button data-show="${index}" aria-haspopup="dialog">${item.title}</button></h3>
     <p>${item.profile}</p>
-    <div class="card-end"><span>${forms[item.form]}</span> · ${funding(item)}</div>
+    <div class="card-end"><span>${forms[item.form]} · ${funding(item)}</span>${icon('arrow')}</div>
     <div class="card-exams">${examLine(item)}</div>
   </article>`;
 }
 function refreshSaved() {
   $('#count').textContent = favorites.size;
-  $('#compare-button').hidden = favorites.size < 2;
+  $$('[data-open="compare"]').forEach(button => button.hidden = favorites.size < 2);
   savedButton.setAttribute('aria-pressed', onlySaved);
+  const quickCompare = $('.quick-compare');
+  if (quickCompare) {
+    quickCompare.hidden = favorites.size < 2;
+    quickCompare.textContent = 'Сравнить (' + favorites.size + ')';
+  }
 }
 function render(resetLimit = true) {
   if (resetLimit) limit = 6;
   const ids = results(current);
   const annotations = [...current.exams.map(id => subjects[id]),forms[current.form],current.degree,current.budget && 'Бюджет', faculties.find(f => f.domain === current.faculty)?.name].filter(Boolean);
+  if (category === -1 && !fieldButtons.contains(document.activeElement)) fieldButtons.scrollLeft = 0;
   $('#badge').hidden = !annotations.length;
   $('#badge').textContent = annotations.length;
   refreshSaved();
@@ -191,16 +202,31 @@ function getPreferences() {
 function previewCount() {
   const data = getPreferences();
   const amount = results(data).length;
+  $('#apply').disabled = !amount;
   $('#apply').textContent = amount ? 'Показать варианты ('+amount+')' : 'Нет совпадений (0)';
   const info = ['Русский обязателен. Выбери ещё два предмета, чтобы проверить сочетание.',
     'Показываем программы с этим предметом. Добавь ещё один, чтобы проверить сочетание.'];
-  $('#advice').textContent = (info[data.exams.length] || 'Показываем программы, для которых хватает выбранных предметов ЕГЭ. Дополнительные испытания — в карточке.') +
-    ((onlySaved || query.value || category>=0) ? ' Учитываем также поиск и выбор в каталоге.' : '');
+  const hasScope = onlySaved || query.value || category >= 0;
+  const message = info[data.exams.length] || 'Этих предметов ЕГЭ достаточно для выбранных программ. Дополнительные испытания смотри в карточке.';
+  $('#advice').textContent = amount
+    ? message + (hasScope ? ' Учитываем также поиск и выбор в каталоге.' : '')
+    : 'Нет совпадений. Измени фильтры.' + (hasScope ? ' Можно также сбросить поиск и выбор в каталоге.' : '');
+  $('#expand-search').hidden = amount > 0 || !hasScope;
 }
+$('#expand-search').onclick = () => {
+  onlySaved = false;
+  category = -1;
+  query.value = '';
+  render();
+  previewCount();
+  if (!$('#apply').disabled) $('#apply').focus();
+  else $('#clear').focus();
+};
 preferences.addEventListener('change',previewCount);
 $('#clear').onclick = () => initFilters(blank());
 preferences.onsubmit = event => {
   event.preventDefault();
+  if ($('#apply').disabled) return;
   current = getPreferences();
   $('#filters').close();
   render();
@@ -211,7 +237,7 @@ function renderComparison() {
   $('#comparison').style.setProperty('--count', items.length);
   const rows = [
     ['Профиль', item => item.profile],
-    ['Факультет', item => schoolFor(item).name],
+    ['Факультет', item => facultyByProgram.get(item.id).name],
     ['Уровень', item => item.degree],
     ['Форма и срок', item => forms[item.form] + ', ' + years(item.years)],
     ['Бюджет', item => item.state ? item.state + ' ' + places(item.state) : '—'],
@@ -227,13 +253,13 @@ function renderComparison() {
     `<tr><th scope="row">${name}</th>${items.map(item => `<td>${value(item)}</td>`).join('')}</tr>`
   ).join('');
   $('#comparison').innerHTML = `<table><thead><tr><th scope="col">Программа</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
-  $('#comparison').scrollLeft = 0;
+
 }
 
 // Результаты живут только на открытой вкладке. При смене программы общие предметы заполняются снова.
 const scores = {};
-function scoreForm(item) {
-  const inputs = item.groups.map(group => {
+function scoreForm(groups) {
+  const inputs = groups.map(group => {
     const controls = group.map(key => `<label>${subjects[key]}
       <input type="number" inputmode="numeric" min="0" max="100" step="1" data-score="${key}"
         value="${scores[key] ?? ''}" placeholder="—"></label>`).join('');
@@ -241,7 +267,7 @@ function scoreForm(item) {
   }).join('');
   return `<details class="score-check">
     <summary>Проверить свои баллы</summary>
-    <p class="hint">Введи баллы от 0 до 100. Проверка по минимумам 2026 года. Результаты останутся только на этой вкладке.</p>
+    <p class="hint">Введи от 0 до 100 баллов. Они подставятся в другие программы и исчезнут после перезагрузки страницы.</p>
     ${inputs}
     <div class="score-output" role="status"></div>
     <button class="link" type="button" id="clear-scores">Очистить все баллы</button>
@@ -252,24 +278,27 @@ function setupScores(item) {
   const inputs = $$('[data-score]');
   function report(paid) {
     const { missing, below } = checkMinimum(item, scores, paid);
-    const notes = [];
-    if (below.length) {
-      const points = below.flat().map(key => subjects[key] + ' ' + scores[key] + ' при минимуме ' + subjectMinimum(item, key, paid));
-      notes.push('ниже минимума. ' + points.join('. ') + '.');
-    }
+    const notes = below.flat().map(key => subjects[key] + ' — ' + scores[key] + ' из необходимых ' + subjectMinimum(item, key, paid) + '.');
     if (missing.length) {
       const names = missing.map(group => group.map(key => subjects[key].toLowerCase()).join(' или ')).join(', ');
-      notes.push((below.length ? 'Осталось' : 'осталось') + ' указать баллы за ' + names + '.');
+      notes.push('Осталось указать баллы за ' + names + '.');
     }
-    if (notes.length) return notes.join(' ');
-    return 'все минимумы 2026 года выполнены.';
+    const state = below.length ? 'low' : missing.length ? 'pending' : 'pass';
+    const result = document.createElement('div');
+    result.className = 'score-' + state;
+    const label = document.createElement('strong');
+    label.textContent = paid ? 'Платно' : 'Бюджет';
+    result.append(label, notes.join(' ') || 'Все минимумы 2026 года выполнены.');
+    return result;
   }
   function refresh() {
-    const invalid = inputs.some(el => !el.validity.valid);
-    const rows = [];
-    if (item.state) rows.push('Бюджет — ' + report(false));
-    if (item.paid) rows.push('Платно — ' + report(true));
-    output.textContent = invalid ? 'Укажи целое число от 0 до 100.' : rows.join('\n\n');
+    output.replaceChildren();
+    if (inputs.some(el => !el.validity.valid)) {
+      output.textContent = 'Укажи целое число от 0 до 100.';
+    } else if (inputs.some(el => el.value)) {
+      if (item.state) output.append(report(false));
+      if (item.paid) output.append(report(true));
+    }
   }
   for (const input of inputs) {
     input.oninput = () => {
@@ -288,47 +317,27 @@ function setupScores(item) {
 }
 
 function describe(index) {
-  const item = programs[index];
-  const faculty = schoolFor(item);
-  const ordered = [...item.groups].sort((a,b) => a.length - b.length);
-  const rows = ordered.map(group => {
-    const rows = group.map(key => {
-      const min = item.minimum[key];
-      const [budget, paid] = Array.isArray(min) ? min : [min,min];
-      return '<tr><td>'+subjects[key]+(isExtra(key)?' (в ТвГУ)':'')+'</td><td>'+(item.state ? budget : '—')+'</td><td>'+(item.paid ? paid : '—')+'</td></tr>';
-    }).join('');
-    return (group.length > 1 ? '<tr class="choice"><td colspan="3">Один предмет на выбор</td></tr>' : '')+rows;
-  }).join('');
-  $('#description').innerHTML = `<div class="overline">${item.code} · ${item.degree}</div>
-    <h2 id="program-title">${item.title}</h2><p class="profile">${item.profile}</p>
-    <p class="program-type">${forms[item.form]} · ${years(item.years)}</p>
-    <div class="career-question"><strong>Пример задачи</strong>${projectIdeas[item.id]}</div>
-    <dl class="offer">
-      <div><dt>Бюджет · 2026</dt><dd>${item.state ? item.state+' '+places(item.state) : '—'}</dd></div>
-      <div><dt>Платно</dt><dd>${item.paid ? item.paid+' '+places(item.paid) : '—'}</dd></div>
-      ${item.price ? '<div><dt>За год</dt><dd>'+item.price.toLocaleString('ru-RU')+'&nbsp;₽</dd></div>' : ''}
-    </dl>
-    <table><caption>Минимальные баллы · 2026</caption>
-    <thead><tr><th>Обязательные</th><th>Бюджет</th><th>Платно</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="hint">Минимум по каждому предмету нужен для участия в конкурсе. Проходной балл зависит от результатов других абитуриентов.${item.groups.length === 4 ? ' Помимо ЕГЭ по биологии и русскому нужны два профессиональных испытания в вузе.' : ''}</p>
-    ${scoreForm(item)}
-    <div class="faculty-detail">
-      <strong>${faculty.name}</strong>
-      <div class="mini-links">${mapLink(faculty.address)}<a class="link" href="mailto:${faculty.email}">${faculty.email}</a>
-        ${facultyGroups[faculty.domain] ? `<a class="link" href="https://vk.ru/${facultyGroups[faculty.domain]}" ${external}>Группа ВК</a>` : ''}
-      </div>
-      <div class="mini-links"><a class="link" href="${faculty.tryUrl}" ${external}>${faculty.tryName}</a>
-        ${upcoming('visit', faculty.domain).length ? `<button type="button" class="link" data-visits="${faculty.domain}">Дни открытых дверей</button>` : ''}
-      </div>
-    </div>
-    ${clubRow(clubFor(item), true)}
-    <div class="sources"><a class="link" href="https://tversu.ru/programs/${item.site}" ${external}>Программа на сайте ТвГУ</a><a class="link" href="https://priem.tversu.ru/pages/3713" ${external}>Правила приёма 2026</a></div>
-    <div class="dialog-actions">${heart(index,true)}<a class="btn primary" href="#admission" data-close>Как поступить</a></div>`;
+  const panel = $('#detail');
   selected = index;
-  setupScores(item);
-  $('#detail').showModal();
-  $('#detail').scrollTop = 0;
+  $('#description').innerHTML = programView(index);
+  setupScores(programs[index]);
+  refreshSaved();
+  panel.showModal();
+  $('.program-scroll').scrollTop = 0;
 }
+$('#detail').addEventListener('click', event => {
+  if (event.target.closest('.quick-compare')) {
+    $('#detail').close();
+    $('#compare-button').click();
+    return;
+  }
+  const jump = event.target.closest('[data-jump]');
+  if (!jump) return;
+  const section = document.getElementById(jump.dataset.jump);
+  section.tabIndex = -1;
+  section.focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+});
 document.addEventListener('click',event => {
   const button = event.target.closest('button');
   if (!button) return;
@@ -450,7 +459,13 @@ function track() {
   bar.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/length)));
   const active = nav.findLast(a => $(a.hash).offsetTop <= y);
   const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight-4;
-  nav.forEach(a => a.classList.toggle('active',!atEnd && a === active && y < $('#contacts').offsetTop));
+  const currentLink = !atEnd && y < $('#contacts').offsetTop ? active : null;
+  nav.forEach(a => {
+    if (a.classList.contains('active') === (a === currentLink)) return;
+    a.classList.toggle('active', a === currentLink);
+    if (a === currentLink) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
 }
 window.addEventListener('scroll',track,{passive:true});
 window.addEventListener('resize',track);

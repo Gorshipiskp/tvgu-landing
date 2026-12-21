@@ -47,6 +47,41 @@ const facultyGroups = {
   psychology: 'psychology_tvgu', physt: 'club67420449', cno: 'club165636124'
 };
 
+// Только страницы подразделений и ссылки на студсоветы из справочника ТвГУ.
+// Это отдельный список от рекомендаций по интересам в communities.js.
+const councilDirectory = 'https://vneuchebka.tversu.ru/pages/2338';
+const studentLinks = {
+  math: [
+    ['Студенческий актив', 'https://math.tversu.ru/news/42941'],
+    ['Волонтёрство', 'https://math.tversu.ru/pages/152']
+  ],
+  bio: [
+    ['Студенческие проекты', 'https://bio.tversu.ru/pages/1859'],
+    ['BioShowTalent', 'https://bio.tversu.ru/pages/1861']
+  ],
+  history: [['Волонтёрство', 'https://history.tversu.ru/pages/1623']],
+  geo: [['Творческая группа', 'https://geo.tversu.ru/pages/845']],
+  rgf: [['Волонтёрство', 'https://rgf.tversu.ru/pages/1761']],
+  ffk: [['Студенческая конференция', 'https://ffk.tversu.ru/pages/1756']],
+  filologia: [['Конференция «Поэтика текста»', 'https://filologia.tversu.ru/news/43431']],
+  chemistry: [['Студенческая конференция', 'https://chemistry.tversu.ru/pages/404']],
+  eco: [['Студсовет ИнЭУ', councilDirectory]],
+  law: [
+    ['Научное общество', 'https://law.tversu.ru/pages/3628'],
+    ['Волонтёры юрфака', 'https://law.tversu.ru/pages/2319'],
+    ['Творческая группа', 'https://law.tversu.ru/pages/2317']
+  ],
+  pedfak: [['Студсовет ИПОСТ', councilDirectory]],
+  psychology: [['Научное общество психологов', 'https://psychology.tversu.ru/pages/364']],
+  physt: [['Научное общество физтеха', 'https://physt.tversu.ru/pages/3663']]
+};
+
+const facultyAliases = {
+  bio:'биофак', geo:'геофак', rgf:'иняз инъяз', ffk:'ффк физкультура', history:'истфак',
+  filologia:'филфак', chemistry:'химфак хтф', math:'имит пмик матфак', eco:'инэу иэу',
+  law:'юрфак', pedfak:'ипост педфак', psychology:'психфак', physt:'физтех фтф'
+};
+
 // Вопросы для выбора профессии — редакционные примеры, не цитаты из учебных планов.
 const projectIdeas = {
   187: 'Как научить программу отличать спам от обычных писем и посчитать, сколько раз она ошиблась?',
