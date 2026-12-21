@@ -1,0 +1,14 @@
+# Локальные файлы редакторов и операционной системы
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.swp
+*~
+.idea/
+.vscode/
+node_modules/
+.env
+.env.*
+*.zip
+coverage/

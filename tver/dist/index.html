@@ -4,14 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Поступай в ТвГУ — Тверской государственный университет</title>
-  <meta name="description" content="Гид абитуриента Тверского государственного университета. Подбери программу по ЕГЭ, сравни минимальные баллы и составь свой план поступления.">
+  <meta name="description" content="Программы Тверского государственного университета после школы, места, стоимость и предметы ЕГЭ. Дни открытых дверей, кружки, спортивные секции и контакты факультетов.">
   <meta name="theme-color" content="#fcfbf8">
   <link rel="icon" href="images/icon.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/album.css">
+  <link rel="stylesheet" href="css/guide.css">
   <script defer src="js/programs.js"></script>
+  <script defer src="js/faculties.js"></script>
+  <script defer src="js/communities.js"></script>
+  <script defer src="js/events.js"></script>
+  <script defer src="js/selection.js"></script>
   <script defer src="js/app.js"></script>
+  <script defer src="js/guide.js"></script>
 </head>
 <body id="top">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,27 +40,28 @@
     <a class="brand" href="#top" aria-label="ТвГУ, в начало"><img src="images/logo.webp" width="680" height="335" alt="Тверской государственный университет"></a>
     <nav id="nav" aria-label="Меню">
       <button data-open="about">О ТвГУ</button>
-      <a href="#programs">Направления</a>
+      <a href="#programs">Программы</a>
       <a href="#admission">Поступление</a>
-      <a href="#life">Студенческая жизнь</a>
+      <a href="#events">Афиша</a>
+      <a href="#life">После пар</a>
       <a href="#faq">Вопросы</a>
     </nav>
-    <a class="btn contact" href="#contacts" aria-label="Контакты приёмной комиссии"><svg class="icon"><use href="#call"/></svg><span>Приёмная комиссия</span><span class="brief">Контакты</span></a>
+    <a class="btn contact" href="#contacts" aria-label="Контакты приёмной комиссии"><svg aria-hidden="true" class="icon"><use href="#call"/></svg><span>Приёмная комиссия</span><span class="brief">Контакты</span></a>
     <button class="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
 <main>
   <section class="wrap hero" aria-labelledby="main-title">
     <div class="intro">
-      <div class="city"><svg class="icon"><use href="#pin"/></svg>Тверь, Россия</div>
+      <div class="city"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Тверь <span class="city-divider"></span> Гид абитуриента</div>
       <h1 id="main-title">Поступай<br>в <span>ТвГУ<svg aria-hidden="true" viewBox="0 0 314 31" fill="currentColor">
         <path d="M5 19C69 3 207-3 295 7c15 2 19 5 16 7-3 2-17 1-29 1C163 9 74 16 15 28 2 30-4 23 5 19Z"/>
         <path d="M96 22c52-6 129-9 186-6 22 1 21 5 6 5-49 0-127 2-188 6-10 1-12-4-4-5Z"/>
       </svg></span></h1>
-      <p>Подбери направление по предметам ЕГЭ и узнай, как стать студентом Тверского государственного университета.</p>
+      <p>Куда поступить со своими ЕГЭ? Сравни программы, загляни на занятие и познакомься со студентами Тверского госуниверситета.</p>
       <div class="actions">
-        <a class="btn primary" href="#programs"><svg class="icon"><use href="#compass"/></svg>Подобрать направление</a>
-        <a class="btn secondary" href="#admission">Как поступить</a>
+        <a class="btn primary" href="#programs"><svg aria-hidden="true" class="icon"><use href="#compass"/></svg>Подобрать по ЕГЭ</a>
+        <a class="btn secondary" href="#events">Куда сходить</a>
       </div>
     </div>
     <div class="art">
@@ -66,7 +73,130 @@
       </svg>
       <svg aria-hidden="true" class="rays" viewBox="0 0 99 82" fill="#ffcf05"><path d="M7 61C2 60 0 54 3 46L18 7c4-10 15-6 11 5L13 56c-1 3-3 6-6 5Zm20 6c-4-4-2-9 1-12l36-38c9-10 18 2 10 9L35 65c-3 3-6 4-8 2Zm17 12c-2-5 3-8 9-11l35-13c11-4 14 8 5 11L54 80c-5 2-9 2-10-1Z"/></svg>
       <svg aria-hidden="true" class="spark" viewBox="0 0 110 112" fill="none" stroke="#191820" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#ffdb33" d="M45 3c-1 30-9 45-41 56 30-1 41 13 48 48 1-35 9-48 36-57C59 50 53 33 45 3Z"/><path d="M91 4c0 14-7 21-16 25 13-1 19 7 21 17 0-14 3-18 12-23C97 22 94 18 91 4Z" fill="#fff"/></svg>
-      <button class="photo-sticker" data-album="0" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Фото ТвГУ</button>
+      <button class="photo-sticker" data-album="0" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Альбом ТвГУ</button>
+    </div>
+  </section>
+  <aside class="notice" aria-label="Ближайшая встреча для абитуриентов">
+    <div class="wrap notice-row">
+      <svg class="ticket-date" viewBox="0 0 66 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 13 54 7l4 44-48 6Z" fill="#fffdf7"/><path d="m7 13 47-6 1 11-47 6Z" fill="#aa8aff"/>
+        <path d="m17 6 1 11M42 3l1 11M20 38l7 6 13-16M56 36l7-4M55 41l8 3"/>
+      </svg>
+      <div class="notice-title"><b>Дни открытых дверей</b><span id="next-when">Встречи на факультетах и онлайн</span></div>
+      <div class="notice-info" id="next-event">Запланируй первый визит в университет.</div>
+      <a class="link" href="#events" id="show-visits">Вся афиша</a>
+    </div>
+  </aside>
+  <section class="wrap block" id="programs" aria-labelledby="finder-title">
+    <h2 id="finder-title">Что будешь <span>изучать?</span><svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h2>
+    <p class="lead">Бакалавриат и специалитет после школы. Места, цены и минимальные баллы указаны за <a class="link" href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">2026 год</a>. Для нового набора они могут измениться.</p>
+    <div class="finder-links">
+      <button class="link" data-open="campuses">Факультеты и адреса</button>
+      <button class="link" id="compare-button" data-open="compare" hidden>Сравнить избранное</button>
+    </div>
+    <p id="storage-warning" role="status" hidden>Браузер запрещает сохранять избранное. Оно доступно до перезагрузки страницы.</p>
+    <div class="tools">
+      <label class="search"><svg aria-hidden="true" class="icon"><use href="#search"/></svg><input id="query" type="search" aria-label="Поиск по программе, коду или факультету" placeholder="Робототехника или 09.03.03"></label>
+      <button class="btn primary" data-open="filters"><svg aria-hidden="true" class="icon"><use href="#filter"/></svg>ЕГЭ и фильтры<span id="badge" hidden></span></button>
+      <button class="btn secondary" id="my-list" aria-pressed="false"><svg aria-hidden="true" class="icon"><use href="#heart"/></svg>Избранное <span id="count">0</span></button>
+    </div>
+    <div id="fields" class="fields" role="group" aria-label="Область интересов"></div>
+    <div class="meta"><span role="status" id="found"></span><button class="link reset" hidden>Сбросить всё</button></div>
+    <div id="cards"></div>
+    <div id="empty" hidden><h3></h3><p></p><button class="btn secondary reset">Все программы</button></div>
+    <div class="more"><button class="btn secondary" id="more">Показать ещё</button></div>
+    <p class="note">Открой программу, чтобы проверить свои баллы. Для сравнения нажми на сердечко у двух программ.</p>
+    <noscript>Чтобы подобрать программу на этой странице, включи JavaScript. <a class="link" href="https://tversu.ru/programs" target="_blank" rel="noopener">Каталог ТвГУ</a></noscript>
+  </section>
+  <section id="admission" class="purple">
+    <div class="wrap block two">
+      <div>
+        <h2>План <br><span>поступления</span></h2>
+        <p>Отмечай, что уже сделал. Когда вернёшься с этого устройства, увидишь свой прогресс.</p>
+        <div class="progress-label" aria-live="polite"></div>
+        <progress value="0" max="5" aria-label="Прогресс поступления"></progress>
+        <a class="light-link" href="https://priem.tversu.ru/" target="_blank" rel="noopener">Правила и сроки приёма</a>
+        <div class="snaps">
+          <button data-album="11" aria-haspopup="dialog" aria-label="Открыть фото «Зимняя встреча»"></button>
+          <button data-album="3" aria-haspopup="dialog" aria-label="Открыть фото с форума «Машук»"></button>
+          <svg aria-hidden="true" viewBox="0 0 98 88" fill="none" stroke="#1b1922" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
+            <path d="m43 4 9 27 33-4-25 21 15 29-31-15-23 21 5-33L2 36l32-2Z" fill="#ffda35"/>
+            <path d="m68 16 6-10m4 13 13-7M83 56l10 4M19 23l-9-9" stroke="#fff"/>
+          </svg>
+        </div>
+      </div>
+      <ol id="steps">
+        <li><label><input type="checkbox"><svg aria-hidden="true" class="icon"><use href="#check"/></svg>Выбрать программы</label><p>Сравни предметы и минимальные баллы в <a href="#programs">каталоге</a>. По правилам 2026 года в ТвГУ можно было выбрать до пяти направлений и специальностей.</p></li>
+        <li><label><input type="checkbox"><svg aria-hidden="true" class="icon"><use href="#check"/></svg>Проверить даты и экзамены</label><p>На <a href="https://priem.tversu.ru/" target="_blank" rel="noopener">сайте комиссии</a> найди сроки своего набора. Если нужны испытания в вузе, проверь их даты и последний день приёма документов отдельно.</p></li>
+        <li><label><input type="checkbox"><svg aria-hidden="true" class="icon"><use href="#check"/></svg>Подготовить документы</label><p>Подготовь паспорт, аттестат, СНИЛС при наличии, фотографию и согласие на обработку данных. Если есть льготы или достижения, приложи подтверждения. Сверь <a href="https://priem.tversu.ru/" target="_blank" rel="noopener">список своего года</a>.</p></li>
+        <li><label><input type="checkbox"><svg aria-hidden="true" class="icon"><use href="#check"/></svg>Подать заявление</label><p>В 2026 году документы принимали через <a href="https://www.gosuslugi.ru/vuzonline" target="_blank" rel="noopener">Госуслуги</a>, лично и по почте. Расставь приоритеты, начиная с программы, на которую хочешь больше всего.</p></li>
+        <li><label><input type="checkbox"><svg aria-hidden="true" class="icon"><use href="#check"/></svg>Подтвердить выбор</label><p>Следи за <a href="https://abiturient.tversu.ru/" target="_blank" rel="noopener">конкурсными списками</a>. Для бюджета вовремя подай согласие на зачисление, для платного обучения — заключи договор. Проверь приказ о зачислении.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="wrap block agenda" id="events" aria-labelledby="events-title">
+    <div class="agenda-head">
+      <div>
+        <h2 id="events-title">Встретимся <span>в ТвГУ</span></h2>
+        <p class="lead">На каком курсе можно поехать в экспедицию? Как попасть на практику в редакцию? Спроси у тех, кто уже учится в Твери.</p>
+      </div>
+      <div class="school-shots">
+        <button data-album="2" aria-label="Открыть фото со Дня первокурсника"></button>
+        <button data-album="14" aria-label="Открыть фото со Школы актива"></button>
+        <button data-album="10" aria-label="Открыть фото с посвящения"></button>
+      </div>
+    </div>
+    <div class="fields agenda-modes" role="group" aria-label="Раздел афиши">
+      <button data-kind="visit" aria-pressed="true">Дни открытых дверей</button>
+      <button data-kind="lecture" aria-pressed="false">Лекции и встречи</button>
+      <button data-kind="school" aria-pressed="false">Школы и экскурсии</button>
+      <button data-kind="contest" aria-pressed="false">Олимпиады</button>
+      <button data-kind="story" aria-pressed="false">Традиции</button>
+    </div>
+    <div class="agenda-tools">
+      <p class="hint" id="agenda-info"></p>
+      <label class="picker">Факультет
+        <select id="visit-filter" aria-label="Выбрать факультет для встречи"><option value="">Все факультеты</option></select>
+      </label>
+    </div>
+    <div id="agenda-list"></div>
+    <div class="more"><button class="btn secondary" id="agenda-more" hidden>Ещё события</button></div>
+    <div class="source-row"><strong>Свежие анонсы</strong>
+      <a class="link" href="https://tversu.ru/news?tag=Абитуриенту" target="_blank" rel="noopener">Абитуриентам</a>
+      <a class="link" href="https://tversu.ru/news?tag=Анонсы" target="_blank" rel="noopener">Афиша вуза</a>
+      <a class="link" href="https://garden.tversu.ru/news" target="_blank" rel="noopener">Ботанический сад</a>
+      <a class="link" href="https://tversu.ru/news" target="_blank" rel="noopener">Все новости ТвГУ</a>
+    </div>
+  </section>
+  <section id="life" class="block" aria-labelledby="life-title">
+    <div class="wrap">
+      <h2 id="life-title">А что <span>после пар?</span></h2>
+      <p class="lead">Сними первый репортаж, сыграй за факультет или сходи на репетицию. Выбирай занятие и пиши сразу команде.</p>
+      <div class="directory">
+        <div class="directory-aside">
+          <figure class="polaroid">
+            <button class="open-photo" data-album="12" aria-haspopup="dialog">
+              <span class="photo" data-scene="0"></span>
+              <span class="view-label"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg><span id="photo-name">Школа актива</span></span>
+            </button>
+            <svg aria-hidden="true" viewBox="0 0 86 76" fill="#ffda35" stroke="#181721" stroke-width="4" stroke-linejoin="round"><path d="M37 73C31 62-4 40 4 18 10 1 36 7 42 25 58-8 84-1 83 21 81 42 54 57 37 73Z"/></svg>
+          </figure>
+          <p class="photo-story" id="photo-story"></p>
+          <a class="link" href="https://vneuchebka.tversu.ru/pages/3086" target="_blank" rel="noopener">Расписание клубов и студий</a>
+        </div>
+        <div class="club-browser">
+          <label class="search"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input id="club-search" type="search" aria-label="Найти объединение" placeholder="Театр, волейбол, фото…"></label>
+          <div class="fields" id="club-groups" role="group" aria-label="Чем заняться"></div>
+          <div class="meta"><span role="status" id="club-count"></span><button class="link" id="club-reset" hidden>Сбросить</button></div>
+          <div id="club-list"></div>
+          <button class="btn secondary" id="club-more" hidden>Показать ещё</button>
+        </div>
+      </div>
+      <div class="source-row" id="council"><strong>Не знаешь, кому написать?</strong>
+        <a class="link" href="https://vk.ru/studsovettsu" target="_blank" rel="noopener">Студсовет в ВК</a>
+        <a class="link" href="https://vneuchebka.tversu.ru/pages/2338" target="_blank" rel="noopener">Справочник объединений</a>
+        <a class="link" href="mailto:uvr@tversu.ru">Центр студенческих инициатив</a>
+      </div>
     </div>
   </section>
   <section class="numbers" aria-label="ТвГУ в цифрах">
@@ -87,107 +217,24 @@
       </svg><div><strong>1870</strong><span>год основания</span></div></div>
     </div>
   </section>
-  <section class="wrap block" id="programs" aria-labelledby="finder-title">
-    <h2 id="finder-title">Выбери направление<svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h2>
-    <p class="lead">Бакалавриат и специалитет после школы. Условия приёма за <a class="link" href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">2026 год</a>.</p>
-    <div class="tools">
-      <label class="search"><svg class="icon"><use href="#search"/></svg><input id="query" type="search" aria-label="Поиск по названию программы или коду" placeholder="Название или код направления"></label>
-      <button class="btn primary" data-open="filters"><svg class="icon"><use href="#filter"/></svg>ЕГЭ и фильтры<span id="badge" hidden></span></button>
-      <button class="btn secondary" id="my-list" aria-pressed="false"><svg class="icon"><use href="#heart"/></svg>Избранное <span id="count">0</span></button>
-    </div>
-    <div id="fields" class="fields" role="group" aria-label="Область интересов"></div>
-    <div class="meta"><span role="status" id="found"></span><button class="link reset" hidden>Сбросить всё</button></div>
-    <div id="cards"></div>
-    <div id="empty" hidden><h3></h3><p></p><button class="btn secondary reset">Все программы</button></div>
-    <div class="more"><button class="btn secondary" id="more">Показать ещё</button></div>
-    <p class="note">В каталоге — 60 вариантов с учётом профилей и форм обучения. Для следующего набора сверь условия с <a class="link" href="https://priem.tversu.ru/" target="_blank" rel="noopener">приёмной комиссией</a>.</p>
-    <noscript>Чтобы подобрать программу на этой странице, включи JavaScript. <a class="link" href="https://tversu.ru/programs">Каталог ТвГУ</a></noscript>
-  </section>
-  <section id="admission" class="purple">
-    <div class="wrap block two">
-      <div>
-        <h2>Как поступить <br>в&nbsp;<span>ТвГУ?</span></h2>
-        <p>Отмечай пройденные этапы. Твой план сохранится в этом браузере.</p>
-        <div class="progress-label" aria-live="polite"></div>
-        <progress value="0" max="5" aria-label="Прогресс поступления"></progress>
-        <a class="light-link" href="https://priem.tversu.ru/" target="_blank" rel="noopener">Правила и сроки приёма</a>
-        <div class="snaps">
-          <button data-album="11" aria-haspopup="dialog" aria-label="Открыть фото «Зимняя встреча»"></button>
-          <button data-album="3" aria-haspopup="dialog" aria-label="Открыть фото с форума «Машук»"></button>
-          <svg aria-hidden="true" viewBox="0 0 98 88" fill="none" stroke="#1b1922" stroke-width="3.1" stroke-linejoin="round" stroke-linecap="round">
-            <path d="m43 4 9 27 33-4-25 21 15 29-31-15-23 21 5-33L2 36l32-2Z" fill="#ffda35"/>
-            <path d="m68 16 6-10m4 13 13-7M83 56l10 4M19 23l-9-9" stroke="#fff"/>
-          </svg>
-        </div>
-      </div>
-      <ol id="steps">
-        <li><label><input type="checkbox"><svg class="icon"><use href="#check"/></svg>Выбрать программы</label><p>Сравни предметы и минимальные баллы в <a href="#programs">каталоге</a>. По правилам 2026 года в ТвГУ можно было выбрать до пяти направлений и специальностей.</p></li>
-        <li><label><input type="checkbox"><svg class="icon"><use href="#check"/></svg>Проверить даты и экзамены</label><p>Сверь сроки для своего года и формы обучения. Если сдаёшь испытания в вузе, проверь, когда заканчивается приём документов для твоей группы.</p></li>
-        <li><label><input type="checkbox"><svg class="icon"><use href="#check"/></svg>Подготовить документы</label><p>Подготовь паспорт, аттестат, СНИЛС при наличии, фотографию и согласие на обработку данных. Если есть льготы или достижения, приложи подтверждения. Уточни <a href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">полный перечень</a>.</p></li>
-        <li><label><input type="checkbox"><svg class="icon"><use href="#check"/></svg>Подать заявление</label><p>В 2026 году документы принимали через <a href="https://www.gosuslugi.ru/vuzonline" target="_blank" rel="noopener">Госуслуги</a>, лично и по почте. Расставь приоритеты, начиная с программы, на которую хочешь больше всего.</p></li>
-        <li><label><input type="checkbox"><svg class="icon"><use href="#check"/></svg>Подтвердить выбор</label><p>Следи за <a href="https://abiturient.tversu.ru/" target="_blank" rel="noopener">конкурсными списками</a>. Для бюджета вовремя подай согласие на зачисление, для платного обучения — заключи договор. Проверь приказ о зачислении.</p></li>
-      </ol>
-    </div>
-  </section>
-  <section id="life" class="wrap block two">
-    <div class="life-text">
-      <h2>Жизнь в <span>ТвГУ</span></h2>
-      <p class="lead">Где познакомиться со своими и чем заняться после пар?</p>
-      <div class="life-links"><a class="link" href="#council">Студсовет</a><a class="link" href="#events">События ТвГУ</a></div>
-      <div id="stories">
-        <div><h3><button aria-controls="media" aria-expanded="true">Медиа и фотография</button></h3>
-          <p id="media">Любишь снимать? В «Ориентире» можно научиться работать с камерой и делать репортажи с событий университета и города. <a class="link" target="_blank" rel="noopener" href="https://tversu.ru/tips-for-students/non-education">Как попасть в команду</a></p></div>
-        <div><h3><button aria-controls="theatre" aria-expanded="false">Театр и творчество</button></h3>
-          <p id="theatre" hidden>В театре-студии «Зеркало» студенты осваивают актёрское мастерство и знакомятся с современной драматургией. Можно прийти на занятие и попробовать себя на сцене. <a class="link" target="_blank" rel="noopener" href="https://vneuchebka.tversu.ru/pages/2339">Занятия и контакты студии</a></p></div>
-        <div><h3><button aria-controls="sports" aria-expanded="false">Спорт и соревнования</button></h3>
-          <p id="sports" hidden>В спортивном клубе «Атлант» можно играть за университет, организовывать турниры или рассказывать о матчах. Для участия в работе клуба разряд не нужен. <a class="link" target="_blank" rel="noopener" href="https://tversu.ru/news/42374">О клубе «Атлант»</a></p></div>
-        <div><h3><button aria-controls="science" aria-expanded="false">Наука в Ботаническом саду</button></h3>
-          <p id="science" hidden>В Ботаническом саду ТвГУ проходят практики. На коллекциях живых растений можно провести исследование для курсовой или собрать материал для диплома. <a class="link" target="_blank" rel="noopener" href="https://garden.tversu.ru/pages/3383">Сад для студентов</a></p></div>
-      </div>
-    </div>
-    <figure class="polaroid">
-      <button class="open-photo" data-album="7" aria-haspopup="dialog">
-        <span class="photo" data-scene="0"></span>
-        <span class="view-label"><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>Открыть альбом</span>
-      </button>
-      <svg aria-hidden="true" viewBox="0 0 86 76" fill="#ffda35" stroke="#181721" stroke-width="4" stroke-linejoin="round"><path d="M37 73C31 62-4 40 4 18 10 1 36 7 42 25 58-8 84-1 83 21 81 42 54 57 37 73Z"/></svg>
-    </figure>
-  </section>
-  <section id="council" class="wrap block council" aria-labelledby="council-title">
-    <div>
-      <h2 id="council-title">Студенческое <span>самоуправление</span></h2>
-      <p>В студсовете ты можешь обсудить с руководством вуза предложения своей группы или собрать команду для проекта. Например, в октябре студенты организовали в ТвГУ региональный этап конкурса «Ученик года».</p>
-      <h3>С чего начать на первом курсе?</h3>
-      <p>Напиши в сообщество студсовета ТвГУ. Назови свой факультет и расскажи, чем хочешь заняться. Можно предложить идею или узнать, где сейчас нужна помощь.</p>
-      <a class="btn primary" target="_blank" rel="noopener" href="https://vk.ru/studsovettsu">Студсовет ТвГУ в ВК</a>
-    </div>
-    <div class="school-shots sov"><button data-album="15"></button><button data-album="16"></button><button data-album="22"></button></div>
-  </section>
-  <section id="events" class="wrap block council events" aria-labelledby="events-title">
-    <div>
-      <h2 id="events-title">События <span>ТвГУ</span></h2>
-      <div class="fields kinds" role="group" aria-label="Тип мероприятия">
-        <button aria-pressed="true">Проекты</button><button aria-pressed="false">Знакомства</button><button aria-pressed="false">Творчество</button>
-      </div>
-      <div aria-live="polite">
-        <div class="event"><h3>Школа актива</h3>
-        <p>За три дня студенты разных факультетов собирают команды, придумывают проекты и защищают их перед экспертами. В 2026 году грант получила «Лига САП» — проект лагеря для знакомства первокурсников.</p>
-        <a class="link" href="https://tversu.ru/news/42835" target="_blank" rel="noopener">Как прошла Школа актива</a></div>
-        <div class="event" hidden><h3>День первокурсника</h3><p>Первого сентября во дворе университета встречаются студенты и преподаватели. Найди одногруппников, познакомься со старшекурсниками и сделай первое общее фото.</p><a class="link" href="https://tversu.ru/news/42525" target="_blank" rel="noopener">Репортаж с праздника</a></div>
-        <div class="event" hidden><h3>Творческое посвящение</h3><p>На факультете иностранных языков и международной коммуникации студенты ставят спектакль. Примерь роль на сцене или помоги команде с реквизитом и костюмами.</p><a class="link" href="https://rgf.tversu.ru/news/43180" target="_blank" rel="noopener">Посмотреть выступление в фотографиях</a></div>
-      </div>
-    </div>
-    <div class="school-shots"><button data-album="12" aria-haspopup="dialog"></button><button data-album="13" aria-haspopup="dialog"></button><button data-album="14" aria-haspopup="dialog"></button></div>
-  </section>
   <section id="faq">
     <div class="wrap block two">
-      <h2>Частые <br>вопросы</h2>
+      <div><h2>Перед <br>подачей <br>документов</h2>
+      <p class="lead">О жилье, деньгах и поступлении в особых случаях.</p>
+      <a class="link faq-phone" href="tel:+74822321514">Позвонить в приёмную</a></div>
       <div class="questions">
+        <details><summary>Как найти свой корпус в Твери?</summary><p>До встречи проверь адрес в анонсе. Факультет и место занятия могут быть в разных зданиях. Например, на Садовом есть несколько корпусов. <button data-open="campuses" class="link">Адреса факультетов на карте</button></p></details>
         <details><summary>Когда подавать документы?</summary><p>Даты зависят от года набора, уровня образования, экзаменов и условий оплаты. В разделе <a href="https://priem.tversu.ru/" target="_blank" rel="noopener">приёмной комиссии</a> выбери нужный год, затем «Бакалавриат/Специалитет» и «Сроки проведения приёма».</p></details>
         <details><summary>Чем минимальный балл отличается от проходного?</summary><p>Минимум нужно набрать по каждому экзамену, чтобы участвовать в конкурсе. Проходной — сумма баллов последнего зачисленного на конкретные места по конкурсу. Она меняется каждый год. <a href="https://priem.tversu.ru/pages/3771" target="_blank" rel="noopener">Посмотреть проходные баллы 2025 года</a></p></details>
-        <details><summary>Как получить место в общежитии?</summary><p>Для очной формы подай отдельное заявление в деканат факультета. Одной отметки при поступлении недостаточно. Дождись списка рекомендованных к заселению и подготовь документы по <a href="https://campus.departments.tversu.ru/news/41705" target="_blank" rel="noopener">инструкции студгородка</a>. Вопросы можно отправить на <a href="mailto:campus@tversu.ru">campus@tversu.ru</a>.</p></details>
+        <details><summary>Как получить место в общежитии?</summary><p>Если ты из другого города и поступаешь на очную форму, подай отдельное заявление в деканат. Места зависят от наличия и очерёдности. Для заочников предусмотрено проживание на время сессии. Дождись списка рекомендованных к заселению и подготовь документы по <a href="https://campus.departments.tversu.ru/news/41705" target="_blank" rel="noopener">инструкции студгородка</a>. Вопросы можно отправить на <a href="mailto:campus@tversu.ru">campus@tversu.ru</a>.</p></details>
         <details><summary>Сколько стоит учёба?</summary><p>Стоимость различается по программам, формам обучения и году поступления. Выбери свой уровень в <a href="https://priem.tversu.ru/pages/2945" target="_blank" rel="noopener">таблицах стоимости обучения ТвГУ</a> и проверь год, на который утверждена цена.</p></details>
-        <details><summary>Что делать, если я поступаю после колледжа?</summary><p>Подбор выше рассчитан на выпускников школ. Для профильного СПО у ТвГУ есть отдельный перечень внутренних испытаний. Уточни в <a href="#contacts">приёмной комиссии</a>, подходит ли твоя специальность, и проверь <a href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">программы вступительных испытаний</a>.</p></details>
+        <details><summary>Что даёт олимпиада или значок ГТО?</summary><p>Список достижений и подтверждений зависит от года и направления. В <a href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">правилах 2026 года</a> смотри пункты «д» и «е». Для нового набора уточни, какие дипломы учитывают и когда нужно подать копии.</p></details>
+        <details><summary>Какие бывают стипендии и выплаты?</summary><p>Условия академической, социальной и именных стипендий различаются. Сверь <a href="https://tversu.ru/pages/2167" target="_blank" rel="noopener">меры поддержки ТвГУ</a>. Если хочешь узнать про материальную помощь, напиши в <a href="mailto:social@tversu.ru">социальную службу</a>.</p></details>
+        <details><summary>Как устроено целевое обучение?</summary><p>Проверь, есть ли предложение по твоей программе. Перед выбором посмотри, кто заказчик, какие меры поддержки он предлагает, где и сколько предстоит работать. У комиссии есть <a href="https://priem.tversu.ru/pages/3774" target="_blank" rel="noopener">раздел о целевом обучении за 2026 год</a>.</p></details>
+        <details><summary>Что делать, если я поступаю после колледжа?</summary><p>Подбор выше рассчитан на выпускников школ. Для профильного СПО у ТвГУ есть отдельный перечень внутренних испытаний. Уточни в <a href="#contacts">приёмной комиссии</a>, подходит ли твоя специальность, и проверь <a href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">программы вступительных испытаний 2026 года</a>.</p></details>
+        <details><summary>У меня иностранный документ об образовании</summary><p>До подачи заявления уточни, нужны ли перевод, легализация и признание документа в твоём случае. Начни с <a href="https://tversu.ru/pages/2220" target="_blank" rel="noopener">инструкции центра международного сотрудничества</a>.</p></details>
+        <details><summary>Если нужны специальные условия на экзамене?</summary><p>Заранее сообщи комиссии, что тебе понадобится. Спроси, как оформить запрос и какие документы приложить. <a href="https://tversu.ru/pages/2162" target="_blank" rel="noopener">Доступность корпусов</a> и <a href="https://priem.tversu.ru/pages/3713" target="_blank" rel="noopener">условия испытаний в 2026 году</a> опубликованы отдельно.</p></details>
+        <details><summary>Где искать магистратуру и аспирантуру?</summary><p>В этом гиде собраны программы после школы. Для тех, кто уже закончил вуз, у комиссии отдельные страницы про <a href="https://priem.tversu.ru/pages/3714" target="_blank" rel="noopener">магистратуру</a> и <a href="https://priem.tversu.ru/pages/3715" target="_blank" rel="noopener">аспирантуру</a>.</p></details>
       </div>
     </div>
   </section>
@@ -199,26 +246,26 @@
       <a class="to-top" href="#top" aria-label="В начало страницы"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 26 16 3l13 23-13-6Z" fill="#fff"/><path d="M16 20V4m-5 24 5-8 5 8" fill="#c6b4ff"/></svg></a>
     </div>
     <div class="details">
-      <a href="tel:+74822321514"><svg class="icon"><use href="#call"/></svg>+7 (4822) 32-15-14</a>
-      <a href="mailto:priem@tversu.ru"><svg class="icon"><use href="#mail"/></svg>priem@tversu.ru</a>
-      <a href="https://yandex.ru/maps/14/tver/search/Тверь%20Студенческий%20переулок%2012/" target="_blank" rel="noopener"><svg class="icon"><use href="#pin"/></svg>Тверь, Студенческий пер., 12, каб. 101</a>
+      <a href="tel:+74822321514"><svg aria-hidden="true" class="icon"><use href="#call"/></svg>+7 (4822) 32-15-14</a>
+      <a href="mailto:priem@tversu.ru"><svg aria-hidden="true" class="icon"><use href="#mail"/></svg>priem@tversu.ru</a>
+      <a href="https://yandex.ru/maps/14/tver/search/Тверь%20Студенческий%20переулок%2012/" target="_blank" rel="noopener"><svg aria-hidden="true" class="icon"><use href="#pin"/></svg>Тверь, Студенческий пер., 12, каб. 101</a>
     </div>
     <div class="foot-actions"><a class="btn primary" href="https://priem.tversu.ru/" target="_blank" rel="noopener">Сайт приёмной комиссии</a><span>Пн–Пт, 9:00–17:00</span></div>
     <div class="channels">
       <a class="brand" href="#top" aria-label="ТвГУ, в начало"><img src="images/logo-light.webp" loading="lazy" width="680" height="335" alt="Тверской государственный университет"></a>
-      <div><a href="https://tversu.ru/">Сайт ТвГУ</a><a href="https://t.me/Tversu">Telegram</a><a href="https://vk.ru/tversu">ВКонтакте</a><a href="https://max.ru/id6905000791_gos">MAX</a><a href="https://dzen.ru/tversu">Дзен</a><a href="https://rutube.ru/channel/24144175/">Rutube</a></div>
+      <div><a href="https://tversu.ru/" target="_blank" rel="noopener">Сайт ТвГУ</a><a href="https://t.me/Tversu" target="_blank" rel="noopener">Telegram</a><a href="https://vk.ru/tversu" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/id6905000791_gos" target="_blank" rel="noopener">MAX</a><a href="https://dzen.ru/tversu" target="_blank" rel="noopener">Дзен</a><a href="https://rutube.ru/channel/24144175/" target="_blank" rel="noopener">Rutube</a></div>
     </div>
-    <div class="fineprint">Студенческий конкурсный проект о ТвГУ. Фотографии ТвГУ и студсовета. <button data-open="about">Об университете и источниках</button></div>
+    <div class="fineprint">Студенческий гид, неофициальный проект. Фотографии ТвГУ и студсовета. Материалы проверены 21 декабря 2026 года. <button data-open="about">Об университете и источниках</button></div>
   </div>
 </footer>
 <dialog id="about" aria-labelledby="about-title">
   <div class="inside">
-    <button class="x" aria-label="Закрыть" data-close><svg class="icon"><use href="#close"/></svg></button>
+    <button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
     <span class="overline">Об университете</span>
     <h2 id="about-title">Тверской государственный университет</h2>
     <button class="about-photo" data-album="2" aria-haspopup="dialog"><span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>День первокурсника</span></button>
     <p>Всё началось в 1870 году с педагогической школы Павла Максимовича. Сегодня в Твери учатся будущие программисты, юристы, учителя, биологи, журналисты и специалисты ещё десятков профессий.</p>
-    <p>Учебные корпуса разбросаны по городу. Математику и кибернетику изучают в Садовом переулке, историю — на Трёхсвятской, а иностранные языки — на Желябова.</p>
+    <p>Учебные корпуса разбросаны по городу. Математику и информатику изучают в Садовом переулке, историю — на Трёхсвятской, а иностранные языки — на Желябова.</p>
     <p>В ТвГУ больше 8 000 студентов из 41 региона России и 35 стран мира. Университет ведёт подготовку по 125 направлениям на разных уровнях образования.</p>
     <div class="sources">
       <a class="link" href="https://tversu.ru/pages/2109" target="_blank" rel="noopener">Фирменный стиль ТвГУ</a>
@@ -235,7 +282,7 @@
 </dialog>
 <dialog id="filters" aria-labelledby="filter-title">
   <form class="inside" id="preferences">
-    <button type="button" class="x" aria-label="Закрыть" data-close><svg class="icon"><use href="#close"/></svg></button>
+    <button type="button" class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
     <h2 id="filter-title">ЕГЭ и фильтры</h2>
     <fieldset><legend>Какие предметы сдаёшь?</legend>
       <div class="choices"></div>
@@ -245,19 +292,41 @@
       <label>Форма обучения<select name="form"><option value="">Любая</option><option value="0">Очная</option><option value="1">Очно-заочная</option><option value="2">Заочная</option></select></label>
       <label>Уровень<select name="degree"><option value="">Любой</option><option>Бакалавриат</option><option>Специалитет</option></select></label>
     </div>
+    <label class="picker faculty-picker">Факультет или институт
+      <select name="faculty" id="faculty-filter"><option value="">Любой</option></select>
+    </label>
     <label class="budget"><input name="budget" type="checkbox">Только с бюджетными местами</label>
     <div class="filter-actions"><button type="submit" class="btn primary" id="apply"></button><button type="button" id="clear" class="link">Сбросить фильтры</button></div>
   </form>
 </dialog>
+<dialog id="campuses" aria-labelledby="campus-title">
+  <div class="inside">
+    <button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+    <h2 id="campus-title">Где учиться в Твери</h2>
+    <p>Здесь указаны адреса факультетов. Перед поездкой сверь корпус и аудиторию с организатором встречи.</p>
+    <p class="hint">В 2026 году матфак и ПМиК вошли в <a class="link" href="https://tversu.ru/news/42829" target="_blank" rel="noopener">Институт математики и информационных технологий</a>.</p>
+    <div id="campus-list"></div>
+    <a class="link" href="https://tversu.ru/pages/2182" target="_blank" rel="noopener">Справочник факультетов ТвГУ</a>
+  </div>
+</dialog>
+<dialog id="compare" aria-labelledby="compare-title">
+  <div class="inside">
+    <button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+    <h2 id="compare-title">Сравнение программ</h2>
+    <p class="hint">Все программы из избранного. Места и цены за 2026 год, до подачи заявления проверь условия нового набора.</p>
+    <div id="comparison" tabindex="0" role="region" aria-label="Таблица сравнения избранных программ"></div>
+    <div class="sources"><a class="link" href="https://priem.tversu.ru/pages/3771" target="_blank" rel="noopener">Проходные баллы 2025 года</a> <a class="link" href="https://priem.tversu.ru/" target="_blank" rel="noopener">Условия приёма</a></div>
+  </div>
+</dialog>
 <dialog id="detail" aria-labelledby="program-title">
-  <div class="inside"><button class="x" aria-label="Закрыть" data-close><svg class="icon"><use href="#close"/></svg></button><div id="description"></div></div>
+  <div class="inside"><button class="x" aria-label="Закрыть" data-close><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button><div id="description"></div></div>
 </dialog>
 <dialog id="album" aria-labelledby="album-title">
   <div class="viewer">
     <div class="album-top">
       <h2 id="album-title">ТвГУ в кадре</h2>
       <span class="album-index"></span>
-      <button class="x" aria-label="Закрыть фотоальбом" data-close autofocus><svg class="icon"><use href="#close"/></svg></button>
+      <button class="x" aria-label="Закрыть фотоальбом" data-close autofocus><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
     </div>
     <div class="frame"></div>
     <div class="album-actions">
@@ -271,33 +340,33 @@
       </div>
     </div>
     <div class="reel" role="group" aria-label="Все фотографии">
-      <button data-credit="Анна Смирнова" data-source="https://tversu.ru/news/21044" data-title="Кадр с обложки" aria-label="1. Кадр с обложки"><img src="images/pink.webp" fetchpriority="low" decoding="async" alt="Девушка в розовых очках и белом халате улыбается на празднике ТвГУ"></button>
-      <button data-credit="Анна Смирнова" data-source="https://tversu.ru/news/21044" data-title="Во дворе университета" aria-label="2. Во дворе университета"><img src="images/summer.webp" fetchpriority="low" decoding="async" alt="Дорожка между деревьями и учебным корпусом ТвГУ"></button>
-      <button data-credit="Алексей Горобий" data-source="https://tversu.ru/news/42525" data-title="День первокурсника" aria-label="3. День первокурсника"><img src="images/day.webp" fetchpriority="low" decoding="async" alt="Студенты и преподаватели ТвГУ на празднике 1 сентября 2026 года"></button>
-      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42449" data-title="На форуме «Машук»" aria-label="4. На форуме «Машук»"><img src="images/forum.webp" fetchpriority="low" decoding="async" alt="Участники молодёжного форума на фоне сцены"></button>
-      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42449" data-title="Командная работа на «Машуке»" aria-label="5. Командная работа на «Машуке»"><img src="images/team.webp" fetchpriority="low" decoding="async" alt="Участники форума обсуждают проект в малой группе"></button>
-      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42374" data-title="Спортивный клуб «Атлант»" aria-label="6. Спортивный клуб «Атлант»"><img src="images/atlant.webp" fetchpriority="low" decoding="async" alt="Команда клуба с бейджами фестиваля студенческого спорта"></button>
-      <button data-credit="Ботанический сад ТвГУ" data-source="https://garden.tversu.ru/news/42567" data-title="Новая экспозиция для сон-травы" aria-label="7. Новая экспозиция для сон-травы"><img src="images/garden.webp" fetchpriority="low" decoding="async" alt="Студенты помогают готовить участок в Ботаническом саду"></button>
-      <button data-credit="Пресс-служба ТвГУ" data-source="https://tversu.ru/news/21044" data-title="По ту сторону объектива" aria-label="8. По ту сторону объектива"><img src="images/camera.webp" fetchpriority="low" decoding="async" alt="Фотограф ТвГУ с камерой на плече"></button>
-      <button data-credit="Факультет ИЯ и МК ТвГУ" data-source="https://rgf.tversu.ru/news/43180" data-title="Посвящение в студенты" aria-label="9. Посвящение в студенты"><img src="images/stage1.webp" fetchpriority="low" decoding="async" alt="Студенческая сценка с тюком сена и ковриком для йоги"></button>
-      <button data-credit="Факультет ИЯ и МК ТвГУ" data-source="https://rgf.tversu.ru/news/43180" data-title="Первые роли на сцене" aria-label="10. Первые роли на сцене"><img src="images/stage0.webp" fetchpriority="low" decoding="async" alt="Две участницы творческого посвящения играют сценку"></button>
-      <button data-credit="Факультет ИЯ и МК ТвГУ" data-source="https://rgf.tversu.ru/news/43180" data-title="После финального поклона" aria-label="11. После финального поклона"><img src="images/stage2.webp" fetchpriority="low" decoding="async" alt="Участники посвящения с букетами на сцене"></button>
-      <button data-credit="Анна Смирнова" data-source="https://tversu.ru/news/21044" data-title="Зимняя встреча" aria-label="12. Зимняя встреча"><img src="images/winter.webp" fetchpriority="low" decoding="async" alt="Две девушки в ярких зимних куртках на улице"></button>
-      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42835" data-title="Школа актива · Общее фото участников" aria-label="13. Общее фото участников"><img src="images/school0.webp" alt="Общее фото участников на Школе актива ТвГУ"></button>
-      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42835" data-title="Школа актива · Работа над проектами" aria-label="14. Работа над проектами"><img src="images/school1.webp" alt="Работа над проектами на Школе актива ТвГУ"></button>
-      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42835" data-title="Школа актива · Командное упражнение" aria-label="15. Командное упражнение"><img src="images/school2.webp" alt="Командное упражнение на Школе актива ТвГУ"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov0.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov1.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov2.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov3.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov4.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov5.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img decoding="async" fetchpriority="low" src="images/council/sov6.webp" alt="Встреча студсовета · 22 сентября"></button>
-<button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img decoding="async" fetchpriority="low" src="images/council/sov7.webp" alt="Ученик года · 20 октября"></button>
-<button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img decoding="async" fetchpriority="low" src="images/council/sov8.webp" alt="Ученик года · 20 октября"></button>
-<button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img decoding="async" fetchpriority="low" src="images/council/sov9.webp" alt="Ученик года · 20 октября"></button>
-<button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img decoding="async" fetchpriority="low" src="images/council/sov10.webp" alt="Ученик года · 20 октября"></button>
-<button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img decoding="async" fetchpriority="low" src="images/council/sov11.webp" alt="Ученик года · 20 октября"></button>
+      <button data-credit="Анна Смирнова" data-source="https://tversu.ru/news/21044" data-title="Кадр с обложки" aria-label="1. Кадр с обложки"><img loading="lazy" decoding="async" src="images/pink.webp" alt="Девушка в розовых очках и белом халате улыбается на празднике ТвГУ"></button>
+      <button data-credit="Анна Смирнова" data-source="https://tversu.ru/news/21044" data-title="Во дворе университета" aria-label="2. Во дворе университета"><img loading="lazy" decoding="async" src="images/summer.webp" alt="Дорожка между деревьями и учебным корпусом ТвГУ"></button>
+      <button data-credit="Алексей Горобий" data-source="https://tversu.ru/news/42525" data-title="День первокурсника" aria-label="3. День первокурсника"><img loading="lazy" decoding="async" src="images/day.webp" alt="Студенты и преподаватели ТвГУ на празднике 1 сентября 2026 года"></button>
+      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42449" data-title="На форуме «Машук»" aria-label="4. На форуме «Машук»"><img loading="lazy" decoding="async" src="images/forum.webp" alt="Участники молодёжного форума на фоне сцены"></button>
+      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42449" data-title="Командная работа на «Машуке»" aria-label="5. Командная работа на «Машуке»"><img loading="lazy" decoding="async" src="images/team.webp" alt="Участники форума обсуждают проект в малой группе"></button>
+      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42374" data-title="Спортивный клуб «Атлант»" aria-label="6. Спортивный клуб «Атлант»"><img loading="lazy" decoding="async" src="images/atlant.webp" alt="Команда клуба с бейджами фестиваля студенческого спорта"></button>
+      <button data-credit="Ботанический сад ТвГУ" data-source="https://garden.tversu.ru/news/42567" data-title="Новая экспозиция для сон-травы" aria-label="7. Новая экспозиция для сон-травы"><img loading="lazy" decoding="async" src="images/garden.webp" alt="Студенты помогают готовить участок в Ботаническом саду"></button>
+      <button data-credit="Пресс-служба ТвГУ" data-source="https://tversu.ru/news/21044" data-title="По ту сторону объектива" aria-label="8. По ту сторону объектива"><img loading="lazy" decoding="async" src="images/camera.webp" alt="Фотограф ТвГУ с камерой на плече"></button>
+      <button data-credit="Факультет ИЯ и МК ТвГУ" data-source="https://rgf.tversu.ru/news/43180" data-title="Посвящение в студенты" aria-label="9. Посвящение в студенты"><img loading="lazy" decoding="async" src="images/stage1.webp" alt="Студенческая сценка с тюком сена и ковриком для йоги"></button>
+      <button data-credit="Факультет ИЯ и МК ТвГУ" data-source="https://rgf.tversu.ru/news/43180" data-title="Первые роли на сцене" aria-label="10. Первые роли на сцене"><img loading="lazy" decoding="async" src="images/stage0.webp" alt="Две участницы творческого посвящения играют сценку"></button>
+      <button data-credit="Факультет ИЯ и МК ТвГУ" data-source="https://rgf.tversu.ru/news/43180" data-title="После финального поклона" aria-label="11. После финального поклона"><img loading="lazy" decoding="async" src="images/stage2.webp" alt="Участники посвящения с букетами на сцене"></button>
+      <button data-credit="Анна Смирнова" data-source="https://tversu.ru/news/21044" data-title="Зимняя встреча" aria-label="12. Зимняя встреча"><img loading="lazy" decoding="async" src="images/winter.webp" alt="Две девушки в ярких зимних куртках на улице"></button>
+      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42835" data-title="Школа актива · Общее фото участников" aria-label="13. Общее фото участников"><img loading="lazy" decoding="async" src="images/school0.webp" alt="Общее фото участников на Школе актива ТвГУ"></button>
+      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42835" data-title="Школа актива · Работа над проектами" aria-label="14. Работа над проектами"><img loading="lazy" decoding="async" src="images/school1.webp" alt="Работа над проектами на Школе актива ТвГУ"></button>
+      <button data-credit="ТвГУ" data-source="https://tversu.ru/news/42835" data-title="Школа актива · Командное упражнение" aria-label="15. Командное упражнение"><img loading="lazy" decoding="async" src="images/school2.webp" alt="Командное упражнение на Школе актива ТвГУ"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov0.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov1.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov2.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov3.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov4.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov5.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Полина Юдина · visual" data-source="https://vk.ru/studsovettsu" data-title="Встреча студсовета · 22 сентября"><img loading="lazy" decoding="async" src="images/council/sov6.webp" alt="Встреча студсовета · 22 сентября"></button>
+      <button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img loading="lazy" decoding="async" src="images/council/sov7.webp" alt="Ученик года · 20 октября"></button>
+      <button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img loading="lazy" decoding="async" src="images/council/sov8.webp" alt="Ученик года · 20 октября"></button>
+      <button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img loading="lazy" decoding="async" src="images/council/sov9.webp" alt="Ученик года · 20 октября"></button>
+      <button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img loading="lazy" decoding="async" src="images/council/sov10.webp" alt="Ученик года · 20 октября"></button>
+      <button data-credit="Студсовет ТвГУ" data-source="https://vk.ru/studsovettsu" data-title="Ученик года · 20 октября"><img loading="lazy" decoding="async" src="images/council/sov11.webp" alt="Ученик года · 20 октября"></button>
     </div>
   </div>
 </dialog>

@@ -23,7 +23,11 @@ function toggleMenu(show) {
   menu.setAttribute('aria-expanded', show);
   $('#nav').classList.toggle('open', show);
 }
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
+menu.onclick = event => {
+  const open = menu.getAttribute('aria-expanded') !== 'true';
+  toggleMenu(open);
+  if (open && event.detail === 0) $('#nav button').focus();
+};
 document.addEventListener('click', event => {
   if (!event.target.closest('.menu')) toggleMenu(false);
 });
@@ -38,6 +42,7 @@ $('header').addEventListener('focusout', event => {
 });
 $$('[data-open]').forEach(button => button.onclick = () => {
   if (button.dataset.open === 'filters') initFilters(current);
+  if (button.dataset.open === 'compare') renderComparison();
   const el = $('#'+button.dataset.open);
   if ($('#nav').classList.contains('open')) menu.focus();
   el.showModal();
@@ -49,7 +54,6 @@ $$('dialog').forEach(el => {
   });
 });
 
-const blank = () => ({exams:[],form:'',degree:'',budget:false});
 let current = blank();
 let category = -1;
 let limit = 6;
@@ -62,30 +66,25 @@ const query = $('#query');
 const cards = $('#cards');
 const savedButton = $('#my-list');
 const fieldButtons = $('#fields');
-const isExtra = key => key === 'y' || key === 'w';
-const normalize = str => str.toLowerCase().replaceAll('ё','е').replaceAll('айти','it').trim();
-const terms = item => normalize([item.title, item.profile, item.tags, item.code, item.code.replaceAll('.',''), item.degree, fields[item.area]].join(' '));
-const searchIndex = programs.map(terms);
 const years = value => (value < 5 ? '4 года' : '5 лет') + (value % 1 ? ' 6 месяцев' : '');
-function matchesExams(groups, selectedSubjects) {
-  if (!selectedSubjects.length) return true;
-  // Один дополнительный предмет — исследуем варианты, два и больше — полный подбор.
-  if (selectedSubjects.length === 1) return groups.some(group => group.includes(selectedSubjects[0]));
-  return groups.every(group => group.some(key => isExtra(key) || key === 'r' || selectedSubjects.includes(key)));
-}
 function results(filters) {
-  const tokens = normalize(query.value).split(/\s+/);
-  return programs.map((item, index) => index).filter(index => {
-    const item = programs[index];
-    return (!onlySaved || favorites.has(item.id))
-      && (category < 0 || item.area === category)
-      && (!filters.budget || item.state > 0)
-      && (!filters.degree || filters.degree === item.degree)
-      && (filters.form === '' || filters.form === String(item.form))
-      && tokens.every(term => searchIndex[index].includes(term))
-      && matchesExams(item.groups, filters.exams);
-  });
+  return selectPrograms(filters, query.value, category, onlySaved ? favorites : null);
 }
+function schoolFor(item) {
+  return facultyByProgram.get(item.id);
+}
+function money(item) {
+  return item.price ? item.price.toLocaleString('ru-RU') + ' ₽' : item.paid ? 'Уточни в комиссии' : '—';
+}
+function mapLink(address) {
+  const url = 'https://yandex.ru/maps/14/tver/?text=' + encodeURIComponent('Тверь, ' + address);
+  return `<a class="link" href="${url}" ${external}>${address}</a>`;
+}
+const facultySelect = $('#faculty-filter');
+for (const faculty of faculties) {
+  if (faculty.ids.length) facultySelect.add(new Option(faculty.name, faculty.domain));
+}
+
 function examLine(item) {
   const compact = {r:'Русский',m:'Математика',f:'Иностранный'};
   return [...item.groups].sort((a,b) => a.length - b.length)
@@ -125,12 +124,13 @@ function card(index) {
 }
 function refreshSaved() {
   $('#count').textContent = favorites.size;
+  $('#compare-button').hidden = favorites.size < 2;
   savedButton.setAttribute('aria-pressed', onlySaved);
 }
 function render(resetLimit = true) {
   if (resetLimit) limit = 6;
   const ids = results(current);
-  const annotations = [...current.exams.map(id => subjects[id]),forms[current.form],current.degree,current.budget && 'Бюджет'].filter(Boolean);
+  const annotations = [...current.exams.map(id => subjects[id]),forms[current.form],current.degree,current.budget && 'Бюджет', faculties.find(f => f.domain === current.faculty)?.name].filter(Boolean);
   $('#badge').hidden = !annotations.length;
   $('#badge').textContent = annotations.length;
   refreshSaved();
@@ -176,6 +176,7 @@ $('.choices').innerHTML = Object.entries(subjects).filter(([key]) => !isExtra(ke
   '<label><input type="checkbox" name="exam" value="'+key+'" '+(key==='r'?'checked disabled':'')+'><span>'+title+'</span></label>').join('');
 function initFilters(data) {
   $$('.choices input:not(:disabled)').forEach(input => input.checked = data.exams.includes(input.value));
+  facultySelect.value = data.faculty;
   formInput.form.value = data.form;
   formInput.degree.value = data.degree;
   formInput.budget.checked = data.budget;
@@ -184,13 +185,13 @@ function initFilters(data) {
 function getPreferences() {
   return {
     exams:$$('.choices input:checked:not(:disabled)').map(input => input.value),
-    form:formInput.form.value, degree:formInput.degree.value, budget:formInput.budget.checked
+    faculty:facultySelect.value, form:formInput.form.value, degree:formInput.degree.value, budget:formInput.budget.checked
   };
 }
 function previewCount() {
   const data = getPreferences();
   const amount = results(data).length;
-  $('#apply').textContent = amount ? 'Показать варианты ('+amount+')' : 'Применить фильтры';
+  $('#apply').textContent = amount ? 'Показать варианты ('+amount+')' : 'Нет совпадений (0)';
   const info = ['Русский обязателен. Выбери ещё два предмета, чтобы проверить сочетание.',
     'Показываем программы с этим предметом. Добавь ещё один, чтобы проверить сочетание.'];
   $('#advice').textContent = (info[data.exams.length] || 'Показываем программы, для которых хватает выбранных предметов ЕГЭ. Дополнительные испытания — в карточке.') +
@@ -205,8 +206,90 @@ preferences.onsubmit = event => {
   render();
 };
 
+function renderComparison() {
+  const items = programs.filter(item => favorites.has(item.id));
+  $('#comparison').style.setProperty('--count', items.length);
+  const rows = [
+    ['Профиль', item => item.profile],
+    ['Факультет', item => schoolFor(item).name],
+    ['Уровень', item => item.degree],
+    ['Форма и срок', item => forms[item.form] + ', ' + years(item.years)],
+    ['Бюджет', item => item.state ? item.state + ' ' + places(item.state) : '—'],
+    ['Платно', item => item.paid ? item.paid + ' ' + places(item.paid) : '—'],
+    ['Цена за год', money],
+    ['Экзамены', examLine],
+    ['Задача для примера', item => projectIdeas[item.id]]
+  ];
+  const head = items.map(item =>
+    `<th scope="col"><a class="link" ${external} href="https://tversu.ru/programs/${item.site}">${item.title}</a><br>${item.code}</th>`
+  ).join('');
+  const body = rows.map(([name, value]) =>
+    `<tr><th scope="row">${name}</th>${items.map(item => `<td>${value(item)}</td>`).join('')}</tr>`
+  ).join('');
+  $('#comparison').innerHTML = `<table><thead><tr><th scope="col">Программа</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  $('#comparison').scrollLeft = 0;
+}
+
+// Результаты живут только на открытой вкладке. При смене программы общие предметы заполняются снова.
+const scores = {};
+function scoreForm(item) {
+  const inputs = item.groups.map(group => {
+    const controls = group.map(key => `<label>${subjects[key]}
+      <input type="number" inputmode="numeric" min="0" max="100" step="1" data-score="${key}"
+        value="${scores[key] ?? ''}" placeholder="—"></label>`).join('');
+    return group.length > 1 ? '<fieldset><legend>Один предмет на выбор</legend>' + controls + '</fieldset>' : controls;
+  }).join('');
+  return `<details class="score-check">
+    <summary>Проверить свои баллы</summary>
+    <p class="hint">Введи баллы от 0 до 100. Проверка по минимумам 2026 года. Результаты останутся только на этой вкладке.</p>
+    ${inputs}
+    <div class="score-output" role="status"></div>
+    <button class="link" type="button" id="clear-scores">Очистить все баллы</button>
+  </details>`;
+}
+function setupScores(item) {
+  const output = $('.score-output');
+  const inputs = $$('[data-score]');
+  function report(paid) {
+    const { missing, below } = checkMinimum(item, scores, paid);
+    const notes = [];
+    if (below.length) {
+      const points = below.flat().map(key => subjects[key] + ' ' + scores[key] + ' при минимуме ' + subjectMinimum(item, key, paid));
+      notes.push('ниже минимума. ' + points.join('. ') + '.');
+    }
+    if (missing.length) {
+      const names = missing.map(group => group.map(key => subjects[key].toLowerCase()).join(' или ')).join(', ');
+      notes.push((below.length ? 'Осталось' : 'осталось') + ' указать баллы за ' + names + '.');
+    }
+    if (notes.length) return notes.join(' ');
+    return 'все минимумы 2026 года выполнены.';
+  }
+  function refresh() {
+    const invalid = inputs.some(el => !el.validity.valid);
+    const rows = [];
+    if (item.state) rows.push('Бюджет — ' + report(false));
+    if (item.paid) rows.push('Платно — ' + report(true));
+    output.textContent = invalid ? 'Укажи целое число от 0 до 100.' : rows.join('\n\n');
+  }
+  for (const input of inputs) {
+    input.oninput = () => {
+      if (input.value && input.validity.valid) scores[input.dataset.score] = input.valueAsNumber;
+      else delete scores[input.dataset.score];
+      refresh();
+    };
+  }
+  $('#clear-scores').onclick = () => {
+    for (const key of Object.keys(scores)) delete scores[key];
+    for (const input of inputs) input.value = '';
+    refresh();
+    inputs[0].focus();
+  };
+  refresh();
+}
+
 function describe(index) {
   const item = programs[index];
+  const faculty = schoolFor(item);
   const ordered = [...item.groups].sort((a,b) => a.length - b.length);
   const rows = ordered.map(group => {
     const rows = group.map(key => {
@@ -219,17 +302,30 @@ function describe(index) {
   $('#description').innerHTML = `<div class="overline">${item.code} · ${item.degree}</div>
     <h2 id="program-title">${item.title}</h2><p class="profile">${item.profile}</p>
     <p class="program-type">${forms[item.form]} · ${years(item.years)}</p>
+    <div class="career-question"><strong>Пример задачи</strong>${projectIdeas[item.id]}</div>
     <dl class="offer">
-      <div><dt>Бюджет</dt><dd>${item.state ? item.state+' '+places(item.state) : '—'}</dd></div>
+      <div><dt>Бюджет · 2026</dt><dd>${item.state ? item.state+' '+places(item.state) : '—'}</dd></div>
       <div><dt>Платно</dt><dd>${item.paid ? item.paid+' '+places(item.paid) : '—'}</dd></div>
       ${item.price ? '<div><dt>За год</dt><dd>'+item.price.toLocaleString('ru-RU')+'&nbsp;₽</dd></div>' : ''}
     </dl>
     <table><caption>Минимальные баллы · 2026</caption>
     <thead><tr><th>Обязательные</th><th>Бюджет</th><th>Платно</th></tr></thead><tbody>${rows}</tbody></table>
     <p class="hint">Минимум по каждому предмету нужен для участия в конкурсе. Проходной балл зависит от результатов других абитуриентов.${item.groups.length === 4 ? ' Помимо ЕГЭ по биологии и русскому нужны два профессиональных испытания в вузе.' : ''}</p>
-    <div class="sources"><a class="link" href="https://tversu.ru/programs/${item.site}" ${external}>Программа на сайте ТвГУ</a><a class="link" href="https://priem.tversu.ru/pages/3713" ${external}>Правила приёма</a></div>
+    ${scoreForm(item)}
+    <div class="faculty-detail">
+      <strong>${faculty.name}</strong>
+      <div class="mini-links">${mapLink(faculty.address)}<a class="link" href="mailto:${faculty.email}">${faculty.email}</a>
+        ${facultyGroups[faculty.domain] ? `<a class="link" href="https://vk.ru/${facultyGroups[faculty.domain]}" ${external}>Группа ВК</a>` : ''}
+      </div>
+      <div class="mini-links"><a class="link" href="${faculty.tryUrl}" ${external}>${faculty.tryName}</a>
+        ${upcoming('visit', faculty.domain).length ? `<button type="button" class="link" data-visits="${faculty.domain}">Дни открытых дверей</button>` : ''}
+      </div>
+    </div>
+    ${clubRow(clubFor(item), true)}
+    <div class="sources"><a class="link" href="https://tversu.ru/programs/${item.site}" ${external}>Программа на сайте ТвГУ</a><a class="link" href="https://priem.tversu.ru/pages/3713" ${external}>Правила приёма 2026</a></div>
     <div class="dialog-actions">${heart(index,true)}<a class="btn primary" href="#admission" data-close>Как поступить</a></div>`;
   selected = index;
+  setupScores(item);
   $('#detail').showModal();
   $('#detail').scrollTop = 0;
 }
@@ -241,7 +337,7 @@ document.addEventListener('click',event => {
   const index = Number(button.dataset.save);
   const id = programs[index].id;
   if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
-  save('favorites', [...favorites]);
+  $('#storage-warning').hidden = save('favorites', [...favorites]);
   refreshSaved();
   const inDialog = $('#detail').open;
   $$('[data-save="'+index+'"]').forEach(el => el.outerHTML = heart(index, !!el.closest('dialog')));
@@ -284,20 +380,20 @@ slides.forEach((item,i)=>item.setAttribute('aria-label',(i+1)+' из '+slides.le
 const frame = $('.frame');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentPhoto = 0;
-function printPhoto(index) {
+function printPhoto(index, eager = false) {
   const img = slides[index].querySelector('img').cloneNode();
-  img.loading = 'eager';
+  img.loading = eager ? 'eager' : 'lazy';
   return img;
 }
 $('.about-photo').prepend(printPhoto(2));
-$$('.snaps button, .sov button').forEach(button=>button.append(printPhoto(Number(button.dataset.album))));
+$$('.snaps button, .school-shots button').forEach(button=>button.append(printPhoto(Number(button.dataset.album))));
 
 function slideTo(index) {
   frame.style.setProperty('--shift',index<currentPhoto?'-14px':'14px');
   currentPhoto = (index + slides.length) % slides.length;
   const item = slides[currentPhoto];
   const info = item.dataset;
-  const photo=printPhoto(currentPhoto);
+  const photo=printPhoto(currentPhoto, true);
   const backdrop=photo.cloneNode();
   backdrop.alt='';
   backdrop.className='matte';
@@ -346,22 +442,6 @@ frame.addEventListener('touchend',e=>{
 },{passive:true});
 frame.addEventListener('touchcancel',()=>{swipe=null;});
 
-const stories = $$('#stories button');
-const lifePhotos = [7,8,5,6];
-function setStory(index) {
-  const id = lifePhotos[index];
-  stories.forEach((other,i) => {
-    other.setAttribute('aria-expanded', index === i);
-    $('#'+other.getAttribute('aria-controls')).hidden = index !== i;
-  });
-  const button = $('.open-photo');
-  button.dataset.album = id;
-  button.setAttribute('aria-label','Открыть альбом. '+slides[id].dataset.title);
-  $('.photo').dataset.scene = index;
-  $('.photo').replaceChildren(printPhoto(id));
-}
-stories.forEach((button,index)=>button.onclick=()=>setStory(index));
-setStory(0);
 const nav = $$('#nav a');
 const bar=$('header');
 function track() {
@@ -430,22 +510,3 @@ artwork.addEventListener('pointerleave',()=>{
   artwork.style.removeProperty('--x');
   artwork.style.removeProperty('--y');
 });
-
-
-const eventButtons=$$('.kinds button');
-function pickEvent(n){
-  const pictures=[[12,13,14],[2],[10,8,9]][n];
-  $('.events .school-shots').classList.toggle('single',pictures.length===1);
-  eventButtons.forEach((el,i)=>el.setAttribute('aria-pressed',i===n));
-  $$('.event').forEach((el,i)=>el.hidden=i!==n);
-  $$('.events .school-shots button').forEach((el,i)=>{
-    el.hidden=i>=pictures.length;
-    if(el.hidden)return;
-    const id=pictures[i];
-    el.dataset.album=id;
-    el.setAttribute('aria-label','Открыть фото. '+slides[id].dataset.title);
-    el.replaceChildren(printPhoto(id));
-  });
-}
-eventButtons.forEach((el,n)=>el.onclick=()=>pickEvent(n));
-pickEvent(0);
